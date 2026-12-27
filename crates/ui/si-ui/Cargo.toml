@@ -1,0 +1,10 @@
+[package]
+name = "si-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+egui = { version = "0.37", default-features = false }
+si-theme = { path = "../si-theme" }

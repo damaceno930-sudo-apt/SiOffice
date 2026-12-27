@@ -6,12 +6,25 @@ Apps: SiTexto (texto), SiPlanilhas (planilhas), SiApresentação (apresentaçõe
 
 Formatos: apenas formatos de mercado (.docx, .doc, .xlsx, .xls, .pptx, .ppt, .pdf, ODF e modelos). Não há formato próprio.
 
-Estado: planejamento. Nenhum código ainda.
+Estado: início do código. Workspace Rust com os crates `si-i18n`, `si-db`, `si-theme` e `si-ui`.
 
-Documentação em `docs/`:
+## Começar
+
+    cargo test --workspace
+    ./scripts/importar-bases.sh   # depois do primeiro commit, com a árvore limpa
+
+## Documentação
+- [Regras para agentes e colaboradores](AGENTS.md)
 - [Arquitetura](docs/ARQUITETURA.md)
-- [Decisões (ADRs)](docs/DECISOES.md)
+- [Decisões (resumo)](docs/DECISOES.md)
+- [Banco de dados](docs/BANCO_DE_DADOS.md)
+- [Front-end](docs/FRONTEND.md)
 - [Marca e interface](docs/MARCA.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Código de terceiros](docs/THIRD_PARTY.md)
+- ADRs em `docs/ADR/`
 
-Licença: a definir (sugestão MIT OR Apache-2.0, após auditoria das licenças das bases).
+O documento mestre completo (plano, marca e histórico) ainda deve ser adicionado em `docs/DOCUMENTO_MESTRE.md`.
+
+## Licença
+Apache 2.0. Veja `LICENSE` e `NOTICE`.
