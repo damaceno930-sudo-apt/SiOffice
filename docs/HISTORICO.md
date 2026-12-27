@@ -14,9 +14,10 @@
 4. SiTexto abre e salva .docx.
 5. Tela inicial refeita conforme o protótipo.
 6. SiPlanilhas, SiApresentação e SiPDF passam a gravar .xlsx, .pptx e .pdf.
+7. SiPlanilhas passa a abrir .xlsx (primeira aba, grade de 8 x 20).
 
 ## Pendências
-- Abrir .xlsx, .pptx e .pdf; negrito, itálico e formatação no SiTexto.
+- Abrir .pptx e .pdf; negrito, itálico e formatação no SiTexto.
 - Telas dos quatro editores iguais aos protótipos.
 - Alinhar a versão do egui entre o app (0.32) e o si-ui (0.37).
 - Inventário de licenças de todas as dependências e NOTICE dos apps Craft.

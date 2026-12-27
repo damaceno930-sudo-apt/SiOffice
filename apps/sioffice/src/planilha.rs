@@ -44,6 +44,56 @@ fn traduzir(formula: &str) -> String {
     saida
 }
 
+/// Caminho inverso de `traduzir`: escrita do motor para a brasileira.
+fn para_portugues(formula: &str) -> String {
+    let mut saida = String::from("=");
+    for (i, parte) in formula.trim_start_matches('=').split('"').enumerate() {
+        if i > 0 {
+            saida.push('"');
+        }
+        if i % 2 == 1 {
+            saida.push_str(parte);
+            continue;
+        }
+        let mut p = parte.replace(',', ";").replace('.', ",");
+        for (en, pt) in [
+            ("SUM(", "SOMA("),
+            ("AVERAGE(", "MÉDIA("),
+            ("MAX(", "MÁXIMO("),
+            ("MIN(", "MÍNIMO("),
+            ("IF(", "SE("),
+        ] {
+            p = p.replace(en, pt);
+        }
+        saida.push_str(&p);
+    }
+    saida
+}
+
+/// Lê a primeira aba. Devolve a grade e quantas células ficaram de fora.
+fn ler(bytes: &[u8]) -> Result<(Vec<String>, usize), String> {
+    let (livro, _) =
+        gridcraft_xlsx::read_xlsx(bytes).map_err(|e| format!("Arquivo inválido: {e}"))?;
+    let folha = livro.sheets.first().ok_or("O arquivo não tem abas.")?;
+    let mut grade = vec![String::new(); COLUNAS * LINHAS];
+    let mut fora = 0;
+    for (onde, celula) in folha.cells.iter() {
+        let (l, c) = (onde.row as usize, onde.col as usize);
+        if l >= LINHAS || c >= COLUNAS {
+            fora += 1;
+            continue;
+        }
+        grade[l * COLUNAS + c] = match (&celula.formula, &celula.value) {
+            (Some(f), _) => para_portugues(&f.text),
+            (None, Value::Number(n)) => n.to_string().replace('.', ","),
+            (None, Value::Text(s)) => s.to_string(),
+            (None, Value::Bool(v)) => if *v { "VERDADEIRO" } else { "FALSO" }.into(),
+            _ => String::new(),
+        };
+    }
+    Ok((grade, fora))
+}
+
 /// Lê número no formato brasileiro: `1.234,50`.
 fn numero(texto: &str) -> Option<f64> {
     texto.trim().replace('.', "").replace(',', ".").parse().ok()
@@ -102,6 +152,21 @@ fn calcular(celulas: &[String]) -> Vec<String> {
 impl Planilha {
     pub fn mostrar(&mut self, ui: &mut egui::Ui) {
         self.celulas.resize(COLUNAS * LINHAS, String::new());
+        if ui.button("Abrir o arquivo indicado").clicked() {
+            let lido = std::fs::read(&self.caminho)
+                .map_err(|e| format!("Não foi possível ler: {e}"))
+                .and_then(|b| ler(&b));
+            match lido {
+                Ok((grade, fora)) => {
+                    self.celulas = grade;
+                    self.foco = None;
+                    self.aviso = format!(
+                        "Primeira aba aberta, sem formatação. Células fora da grade: {fora}."
+                    );
+                }
+                Err(e) => self.aviso = e,
+            }
+        }
         if arquivo::barra(ui, &mut self.caminho, "C:\\pasta\\nome.xlsx") {
             let r = gerar(&self.celulas).and_then(|b| arquivo::criar(&self.caminho, "xlsx", &b));
             self.aviso = r.err().unwrap_or_else(|| "Planilha salva.".into());
@@ -167,5 +232,14 @@ mod testes {
         let (livro, _) = gridcraft_xlsx::read_xlsx(&gerar(&c).unwrap()).unwrap();
         let folha = livro.sheets.first().unwrap();
         assert_eq!(folha.value(ponto(1)), Value::Number(10.0));
+    }
+
+    #[test]
+    fn reabre_o_que_salvou() {
+        let mut c = vec![String::new(); COLUNAS * LINHAS];
+        c[0] = "1,5".into();
+        c[1] = "=SE(A1>1,2;SOMA(A1:A2);0)".into();
+        c[2] = "Forro".into();
+        assert_eq!(ler(&gerar(&c).unwrap()).unwrap(), (c, 0));
     }
 }
