@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "apps/sioffice",
     "crates/servicos/si-i18n",
     "crates/servicos/si-db",
     "crates/ui/si-theme",
