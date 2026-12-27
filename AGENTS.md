@@ -54,5 +54,5 @@ Este arquivo é do SiOffice. Foi escrito a partir das práticas que lemos em sto
 - Verificações: `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`.
 - Toolchain: Rust 1.95, edição 2024 (`rust-toolchain.toml`).
 - Decisões em `docs/ADR/` e resumo em `docs/DECISOES.md`. Plano completo em `docs/DOCUMENTO_MESTRE.md`.
-- Marca, cores, ícones e telas: `docs/MARCA.md`. Formatos suportados: só formatos de mercado (ADR-14).
+- Marca, cores, ícones e telas: `docs/MARCA.md`. Formatos suportados: só formatos abertos e universais (ADR-14 e ADR-0021).
 - Apps: SiTexto, SiPlanilhas, SiApresentação, SiPDF.

@@ -4,7 +4,7 @@ Suíte de escritório local-first, em Rust e com português do Brasil como idiom
 
 Apps: SiTexto (texto), SiPlanilhas (planilhas), SiApresentação (apresentações) e SiPDF (PDF).
 
-Formatos: apenas formatos de mercado (.docx, .doc, .xlsx, .xls, .pptx, .ppt, .pdf, ODF e modelos). Não há formato próprio.
+Formatos: apenas formatos abertos e universais (.docx, .xlsx, .pptx, .pdf, ODF e modelos). Os binários antigos .doc, .xls e .ppt não são suportados. Não há formato próprio.
 
 Estado: início do código. Workspace Rust com os crates `si-i18n`, `si-db`, `si-theme` e `si-ui`.
 
