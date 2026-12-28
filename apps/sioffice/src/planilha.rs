@@ -1,4 +1,4 @@
-//! Grade do SiPlanilhas: digitação e fórmulas pelo motor do GridCraft. Ainda não grava arquivos.
+//! Grade do SiPlanilhas: digitação e fórmulas pelo motor do GridCraft.
 use eframe::egui;
 use gridcraft_calc::Calc;
 use gridcraft_core::{CellRef, Value};
@@ -12,6 +12,8 @@ pub const LINHAS: usize = 20;
 #[derive(Default)]
 pub struct Planilha {
     celulas: Vec<String>,
+    /// Mantém o modelo carregado; a UI ainda expõe apenas a primeira aba e 8×20 células.
+    livro: Option<Workbook>,
     foco: Option<usize>,
     caminho: String,
     aviso: String,
@@ -71,7 +73,7 @@ fn para_portugues(formula: &str) -> String {
 }
 
 /// Lê a primeira aba. Devolve a grade e quantas células ficaram de fora.
-fn ler(bytes: &[u8]) -> Result<(Vec<String>, usize), String> {
+fn ler(bytes: &[u8]) -> Result<(Workbook, Vec<String>, usize), String> {
     let (livro, _) =
         gridcraft_xlsx::read_xlsx(bytes).map_err(|e| format!("Arquivo inválido: {e}"))?;
     let folha = livro.sheets.first().ok_or("O arquivo não tem abas.")?;
@@ -91,7 +93,7 @@ fn ler(bytes: &[u8]) -> Result<(Vec<String>, usize), String> {
             _ => String::new(),
         };
     }
-    Ok((grade, fora))
+    Ok((livro, grade, fora))
 }
 
 /// Lê número no formato brasileiro: `1.234,50`.
@@ -121,12 +123,41 @@ fn montar(celulas: &[String]) -> Workbook {
     livro
 }
 
+/// Atualiza apenas o conteúdo editado, preservando o estilo existente da célula.
+fn editar_celula(livro: &mut Workbook, i: usize, texto: &str) {
+    if let Some(folha) = livro.sheet_mut(0) {
+        if texto.starts_with('=') {
+            folha.set_cell(
+                ponto(i),
+                Cell {
+                    formula: Some(Formula::new(&traduzir(texto)).into()),
+                    ..Default::default()
+                },
+            );
+        } else if let Some(n) = numero(texto) {
+            folha.set_value(ponto(i), Value::Number(n));
+        } else if texto.is_empty() {
+            folha.remove_cell(ponto(i));
+        } else {
+            folha.set_value(ponto(i), Value::Text(texto.into()));
+        }
+    }
+}
+
 fn ponto(i: usize) -> CellRef {
     CellRef::new((i / COLUNAS) as u32, (i % COLUNAS) as u32)
 }
 
 fn gerar(celulas: &[String]) -> Result<Vec<u8>, String> {
     gridcraft_xlsx::write_xlsx(&montar(celulas)).map_err(|e| format!("Não foi possível gerar: {e}"))
+}
+
+fn gerar_livro(livro: Option<&Workbook>, celulas: &[String]) -> Result<Vec<u8>, String> {
+    if let Some(livro) = livro {
+        gridcraft_xlsx::write_xlsx(livro).map_err(|e| format!("Não foi possível gerar: {e}"))
+    } else {
+        gerar(celulas)
+    }
 }
 
 fn calcular(celulas: &[String]) -> Vec<String> {
@@ -157,7 +188,8 @@ impl Planilha {
                 .map_err(|e| format!("Não foi possível ler: {e}"))
                 .and_then(|b| ler(&b));
             match lido {
-                Ok((grade, fora)) => {
+                Ok((livro, grade, fora)) => {
+                    self.livro = Some(livro);
                     self.celulas = grade;
                     self.foco = None;
                     self.aviso = format!(
@@ -168,7 +200,8 @@ impl Planilha {
             }
         }
         if arquivo::barra(ui, &mut self.caminho, "C:\\pasta\\nome.xlsx") {
-            let r = gerar(&self.celulas).and_then(|b| arquivo::criar(&self.caminho, "xlsx", &b));
+            let r = gerar_livro(self.livro.as_ref(), &self.celulas)
+                .and_then(|b| arquivo::criar(&self.caminho, "xlsx", &b));
             self.aviso = r.err().unwrap_or_else(|| "Planilha salva.".into());
         }
         ui.label(&self.aviso);
@@ -194,6 +227,9 @@ impl Planilha {
                         let resposta = ui.add_sized([95.0, 20.0], campo);
                         if resposta.changed() {
                             self.celulas[i] = visto;
+                            if let Some(livro) = self.livro.as_mut() {
+                                editar_celula(livro, i, &self.celulas[i]);
+                            }
                         }
                         if resposta.has_focus() {
                             self.foco = Some(i);
@@ -240,6 +276,30 @@ mod testes {
         c[0] = "1,5".into();
         c[1] = "=SE(A1>1,2;SOMA(A1:A2);0)".into();
         c[2] = "Forro".into();
-        assert_eq!(ler(&gerar(&c).unwrap()).unwrap(), (c, 0));
+        let (_, grade, fora) = ler(&gerar(&c).unwrap()).unwrap();
+        assert_eq!((grade, fora), (c, 0));
+    }
+
+    #[test]
+    fn leitura_e_escrita_mantem_o_modelo_gridcraft() {
+        let mut c = vec![String::new(); COLUNAS * LINHAS];
+        c[0] = "10".into();
+        c[1] = "=SOMA(A1:A1)".into();
+        let (livro, _, _) = ler(&gerar(&c).unwrap()).unwrap();
+
+        let folha = livro.sheet(0).unwrap();
+        assert_eq!(folha.value(ponto(0)), Value::Number(10.0));
+        assert_eq!(
+            folha.cell(ponto(1)).unwrap().formula.as_ref().unwrap().text,
+            "SUM(A1:A1)"
+        );
+
+        let bytes = gerar_livro(Some(&livro), &c).unwrap();
+        let (reaberto, _, _) = ler(&bytes).unwrap();
+        assert_eq!(reaberto.sheets.len(), livro.sheets.len());
+        assert_eq!(
+            reaberto.sheet(0).unwrap().value(ponto(1)),
+            Value::Number(10.0)
+        );
     }
 }
