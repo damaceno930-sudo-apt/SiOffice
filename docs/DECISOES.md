@@ -19,6 +19,7 @@
 | ADR-15 | Guia oficial de cores é a referência visual |
 | ADR-16 | Guia versão 2 |
 | ADR-17 | Guia versão 3, vigente, com WCAG e ícones de modelos |
+| ADR-0022 | Contratos de comandos, capacidades, erros, preservação e fronteira UI/motor para as Fases 2 e 3 |
 
 ## Pendências abertas
 - Ler e registrar as licenças dos arquivos de data/pt_BR antes de embutir.

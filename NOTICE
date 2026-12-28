@@ -1,2 +1,9 @@
 SiOffice
 Copyright 2026 Alexandre Damaceno Lima Santos
+
+Avisos de terceiros
+-------------------
+
+Este checkout não contém os avisos de terceiros para distribuição. O diretório `third_party/` está ausente e os manifests usam dependências Git externas. Portanto, este arquivo contém apenas o aviso próprio do SiOffice; não deve ser tratado como NOTICE completo de um artefato redistribuível.
+
+Antes de distribuir, preservar e incorporar os avisos exigidos pelos commits efetivos de WordCraft, GridCraft, DeckCraft, PdfCraft, da família craft-libs e de quaisquer dependências transitivas/ativos que tenham NOTICE próprio. As escolhas permissivas e as pendências estão registradas em `docs/THIRD_PARTY.md` e `docs/LICENCAS.md`.

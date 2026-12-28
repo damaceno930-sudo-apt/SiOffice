@@ -1,28 +1,40 @@
-# Código de terceiros (third_party)
+# Código e dependências de terceiros
 
-Atualizado em 27/12/2026.
+Estado auditado em 28/12/2026, branch `fase-1`, commit `601541b`.
 
-| Pasta | Origem | Commit fixado | Licença | Papel |
+Este arquivo descreve as origens efetivamente resolvidas pelo Cargo. Ele não afirma que os repositórios foram copiados para `third_party/`: esse diretório não existe neste checkout. Nenhum código, licença ou aviso de terceiros foi copiado nesta atualização.
+
+## Motores diretos
+
+| Pacotes usados | Origem efetiva | Commit efetivo | Licença declarada no manifest | Estado documental |
 |---|---|---|---|---|
-| third_party/wordcraft | storytold/wordcraft | b7252ea969027055ec357c0830c8fba2eb28cda4 | MIT ou Apache-2.0 | motor do SiTexto |
-| third_party/gridcraft | storytold/gridcraft | d9eafe113e208b201d84011b4f2a1b250763a7cf | MIT ou Apache-2.0 | motor do SiPlanilhas |
-| third_party/deckcraft | storytold/deckcraft | 5231addccf8a7b4d8b04e660adb9ff1748145231 | MIT ou Apache-2.0 | motor do SiApresentação |
-| third_party/pdfcraft | storytold/pdfcraft | a6582a6916b92f26bf3511aab6063d964f52177a | MIT ou Apache-2.0 | motor do SiPDF |
-| third_party/genoffice | genspark-ai/genoffice | dc8637893e21a0f5d3ee6fbf4e077fe3f5f313f3 | Apache-2.0, mais licenças de assets | referência (submódulo) |
+| `wordcraft-doc`, `wordcraft-docx` | `https://github.com/storytold/wordcraft` | `e9eecb18a2bb6430f630fa8cd52a4695115437cc` | MIT OR Apache-2.0 | Licença/NOTICE do commit ainda não preservados no repositório |
+| `gridcraft-calc`, `gridcraft-core`, `gridcraft-model`, `gridcraft-xlsx` | `https://github.com/storytold/gridcraft` | `d9eafe113e208b201d84011b4f2a1b250763a7cf` | MIT OR Apache-2.0 | Licença/NOTICE do commit ainda não preservados no repositório |
+| `deckcraft-model`, `deckcraft-pptx` | `https://github.com/storytold/deckcraft` | `abfafff02fcd41fd8309e722e228db94cfff71ff` | MIT OR Apache-2.0 | Licença/NOTICE do commit ainda não preservados no repositório |
+| `pdfcraft-cos`, `pdfcraft-create`, `pdfcraft-render` | `https://github.com/storytold/pdfcraft` | `e3bdf0c41c4050083fde98a28635af46aff26874` | MIT OR Apache-2.0 | Licença/NOTICE do commit ainda não preservados no repositório |
 
-## Regras
-- Manter os arquivos LICENSE e NOTICE de cada projeto dentro da pasta.
-- Marca ArtCraft (nome e logos) não é licenciada: remover nos forks (ADR-08).
-- Alterações em arquivos de terceiros devem trazer aviso de modificação (Apache-2.0, seção 4b).
-- Atualizar um upstream: `git subtree pull --prefix=third_party/<nome> <url> <novo-commit> --squash`.
-- O GenOffice não entra no build; só se lê. Não copiar código dele sem checar a licença do arquivo.
-- Os forks dependem de craft-i18n, craft-fonts, craft-pdf e craft-libs. Espelhá-los em third_party/ ao validar o build.
+Os manifests e o `Cargo.lock` também resolvem módulos transitivos da família `craft-libs` em quatro commits distintos: `c09cc994ba803972cbf7ae7f0c911035a6f43ce4`, `c7f3ca30aba60683533097983e3a3a18eace6348`, `d525cf04982a102cd219b437c96f4823b831d436` e `7c33613bb36839aa0d4a471174e29d14babd4b26`. Os pacotes Git observados declaram MIT OR Apache-2.0, ou Apache-2.0 OR MIT, nos manifests efetivos. A licença e os avisos de cada commit ainda precisam ser preservados antes de qualquer distribuição.
 
-## GridCraft como dependência (motor de cálculo)
-`gridcraft-core`, `-calc` e `-model` (e os módulos que eles usam), de https://github.com/storytold/gridcraft, commit d9eafe1. MIT ou Apache-2.0; o SiOffice usa sob Apache-2.0. Antes de distribuir, incluir o LICENSE e o NOTICE do GridCraft.
+## Dependências com alternativas copyleft
 
-## WordCraft como dependência (documentos .docx)
-`wordcraft-doc` e `wordcraft-docx` (e os módulos que eles usam), de https://github.com/storytold/wordcraft, commit e9eecb1. MIT ou Apache-2.0; o SiOffice usa sob Apache-2.0. Antes de distribuir, incluir o LICENSE e o NOTICE do WordCraft.
+A metadata efetiva registra escolhas permissivas disponíveis, mas o projeto ainda não possui um arquivo de política que torne essa escolha verificável no artefato:
 
-## Outros motores como dependência
-`gridcraft-xlsx` (commit d9eafe1), `deckcraft-model` e `-pptx` (abfafff), `pdfcraft-cos` e `-create` (e3bdf0c), de github.com/storytold, com os módulos que eles usam. Os quatro apps são MIT ou Apache-2.0. Antes de distribuir, gerar o inventário de licenças de todas as dependências e incluir os NOTICE.
+- `self_cell`: `Apache-2.0 OR GPL-2.0-only`; usar somente a alternativa Apache-2.0.
+- `r-efi`: `MIT OR Apache-2.0 OR LGPL-2.1-or-later`; usar somente MIT ou Apache-2.0.
+
+A presença dessas expressões não foi tratada como aprovação de distribuição. Uma futura auditoria deve verificar a árvore de features e o artefato final.
+
+## Itens fora do build
+
+- GenOffice (`genspark-ai/genoffice`) não aparece no grafo Cargo e não está presente como submódulo neste checkout. Não copiar código, assets ou textos dele.
+- Dicionários, gramática, fixtures, ícones, SVGs e PNGs de terceiros não foram adicionados. Não incorporar dados do LibreOffice/Lightproof sem licença por arquivo.
+
+## Pendências obrigatórias antes de distribuição
+
+1. Escolher, em mudança controlada, entre dependências Git e espelhamento auditado em `third_party/`.
+2. Preservar `LICENSE` e `NOTICE` dos quatro motores, dos commits efetivos de `craft-libs` e dos transitivos que exigirem aviso.
+3. Reconciliar qualquer atualização de commit entre manifests, `Cargo.lock` e este arquivo.
+4. Gerar inventário por pacote, versão, origem, licença escolhida e presença no artefato; registrar fontes e ativos separadamente.
+5. Não usar `scripts/importar-bases.sh` como release: ele contém `git commit` implícito e usa commits divergentes dos manifests atuais.
+
+A evidência desta atualização foi obtida com `cargo metadata --format-version 1 --locked`, inspeção de `Cargo.toml`, `apps/sioffice/Cargo.toml`, `Cargo.lock` e verificação da ausência de `third_party/`.

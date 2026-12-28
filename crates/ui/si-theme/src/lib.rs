@@ -55,6 +55,27 @@ pub mod paleta {
     pub const VINHO_SIPDF: Cor = Cor::rgb(153, 27, 27); // #991B1B
     pub const NEUTRO_INTERFACE: Cor = Cor::rgb(244, 246, 249); // #F4F6F9
     pub const GRAFITE_TECNICO: Cor = Cor::rgb(30, 36, 43); // #1E242B
+
+    // Neutros e estados da interface. Conteúdo de documentos não usa estes tokens.
+    pub const FUNDO_ESCURO: Cor = Cor::rgb(13, 17, 23); // #0D1117
+    pub const SUPERFICIE_ESCURA: Cor = Cor::rgb(22, 27, 34); // #161B22
+    pub const SEPARADOR_ESCURO: Cor = Cor::rgb(33, 38, 45); // #21262D
+    pub const BORDA_ESCURO: Cor = Cor::rgb(45, 51, 59); // #2D333B
+    pub const TEXTO_CLARO: Cor = Cor::rgb(230, 237, 243); // #E6EDF3
+    pub const TEXTO_SECUNDARIO_CLARO: Cor = Cor::rgb(71, 85, 105); // #475569
+    pub const TEXTO_DESABILITADO_CLARO: Cor = Cor::rgb(100, 116, 139); // #64748B
+    pub const TEXTO_SECUNDARIO_ESCURO: Cor = Cor::rgb(174, 183, 194); // #AEB7C2
+    pub const TEXTO_DESABILITADO_ESCURO: Cor = Cor::rgb(139, 148, 158); // #8B949E
+    pub const HOVER_CLARO: Cor = Cor::rgb(226, 232, 240); // #E2E8F0
+    pub const HOVER_ESCURO: Cor = Cor::rgb(38, 45, 54); // #262D36
+    pub const PRESSIONADO_CLARO: Cor = Cor::rgb(203, 213, 225); // #CBD5E1
+    pub const PRESSIONADO_ESCURO: Cor = Cor::rgb(48, 56, 64); // #303840
+    pub const FOCO: Cor = Cor::rgb(30, 64, 175); // #1E40AF
+    pub const FOCO_ESCURO: Cor = Cor::rgb(96, 165, 250); // #60A5FA
+    pub const SELECAO: Cor = Cor::rgb(30, 58, 95); // #1E3A5F
+    pub const ERRO: Cor = Cor::rgb(153, 27, 27); // #991B1B
+    pub const AVISO: Cor = Cor::rgb(146, 64, 14); // #92400E
+    pub const SUCESSO: Cor = Cor::rgb(4, 120, 87); // #047857
 }
 
 /// Razão de contraste entre duas cores (de 1,0 a 21,0).
@@ -146,6 +167,22 @@ pub struct Tema {
     pub texto: Cor,
     pub destaque: Cor,
     pub texto_sobre_destaque: Cor,
+    pub borda: Cor,
+    pub separador: Cor,
+    pub texto_secundario: Cor,
+    pub texto_desabilitado: Cor,
+    pub superficie_hover: Cor,
+    pub superficie_pressionada: Cor,
+    pub foco: Cor,
+    pub selecao: Cor,
+    pub erro: Cor,
+    pub aviso: Cor,
+    pub sucesso: Cor,
+    pub ribbon: Cor,
+    pub painel: Cor,
+    pub miniaturas: Cor,
+    pub canvas: Cor,
+    pub inspetor: Cor,
 }
 
 impl Tema {
@@ -158,13 +195,45 @@ impl Tema {
                 texto: paleta::GRAFITE_TECNICO,
                 destaque,
                 texto_sobre_destaque: paleta::BRANCO,
+                borda: paleta::BORDA_ESCURO,
+                separador: paleta::SEPARADOR_ESCURO,
+                texto_secundario: paleta::TEXTO_SECUNDARIO_CLARO,
+                texto_desabilitado: paleta::TEXTO_DESABILITADO_CLARO,
+                superficie_hover: paleta::HOVER_CLARO,
+                superficie_pressionada: paleta::PRESSIONADO_CLARO,
+                foco: paleta::FOCO,
+                selecao: paleta::SELECAO,
+                erro: paleta::ERRO,
+                aviso: paleta::AVISO,
+                sucesso: paleta::SUCESSO,
+                ribbon: paleta::BRANCO,
+                painel: paleta::BRANCO,
+                miniaturas: paleta::NEUTRO_INTERFACE,
+                canvas: paleta::BRANCO,
+                inspetor: paleta::BRANCO,
             },
             Modo::Escuro => Self {
-                fundo: paleta::GRAFITE_TECNICO,
-                superficie: paleta::GRAFITE_TECNICO,
-                texto: paleta::NEUTRO_INTERFACE,
+                fundo: paleta::FUNDO_ESCURO,
+                superficie: paleta::SUPERFICIE_ESCURA,
+                texto: paleta::TEXTO_CLARO,
                 destaque,
                 texto_sobre_destaque: paleta::BRANCO,
+                borda: paleta::BORDA_ESCURO,
+                separador: paleta::SEPARADOR_ESCURO,
+                texto_secundario: paleta::TEXTO_SECUNDARIO_ESCURO,
+                texto_desabilitado: paleta::TEXTO_DESABILITADO_ESCURO,
+                superficie_hover: paleta::HOVER_ESCURO,
+                superficie_pressionada: paleta::PRESSIONADO_ESCURO,
+                foco: paleta::FOCO_ESCURO,
+                selecao: paleta::AZUL_CORPORATIVO,
+                erro: paleta::VINHO_SIPDF,
+                aviso: paleta::AVISO,
+                sucesso: paleta::VERDE_SIPLANILHAS,
+                ribbon: paleta::GRAFITE_TECNICO,
+                painel: paleta::SUPERFICIE_ESCURA,
+                miniaturas: paleta::FUNDO_ESCURO,
+                canvas: paleta::GRAFITE_TECNICO,
+                inspetor: paleta::SUPERFICIE_ESCURA,
             },
         }
     }
@@ -233,6 +302,38 @@ mod testes {
     }
 
     #[test]
+    fn tokens_de_texto_e_estado_passam_no_contraste() {
+        for modo in [Modo::Claro, Modo::Escuro] {
+            let t = Tema::para(Modulo::Shell, modo);
+            assert!(
+                contraste(t.texto_secundario, t.superficie) >= 4.5,
+                "{modo:?} secundário"
+            );
+            assert!(
+                contraste(t.texto_desabilitado, t.superficie) >= 3.0,
+                "{modo:?} desabilitado"
+            );
+            assert!(
+                contraste(t.texto_sobre_destaque, t.selecao) >= 4.5,
+                "{modo:?} seleção"
+            );
+            assert!(
+                contraste(t.texto_sobre_destaque, t.erro) >= 4.5,
+                "{modo:?} erro"
+            );
+            assert!(
+                contraste(t.texto_sobre_destaque, t.aviso) >= 4.5,
+                "{modo:?} aviso"
+            );
+            assert!(
+                contraste(t.texto_sobre_destaque, t.sucesso) >= 4.5,
+                "{modo:?} sucesso"
+            );
+            assert!(contraste(t.foco, t.superficie) >= 3.0, "{modo:?} foco");
+        }
+    }
+
+    #[test]
     fn pdf_abre_no_escuro() {
         assert_eq!(Modo::padrao(Modulo::Pdf), Modo::Escuro);
         assert_eq!(Modo::padrao(Modulo::Texto), Modo::Claro);
@@ -241,14 +342,14 @@ mod testes {
 
 /// Cores da tela inicial escura, tiradas do protótipo v2.
 pub mod inicio {
-    use super::Cor;
+    use super::{Cor, paleta};
 
-    pub const FUNDO: Cor = Cor::rgb(13, 17, 23);
-    pub const LATERAL: Cor = Cor::rgb(22, 27, 34);
-    pub const LINHA: Cor = Cor::rgb(33, 38, 45);
-    pub const BORDA: Cor = Cor::rgb(45, 51, 59);
-    pub const SELECAO: Cor = Cor::rgb(37, 99, 235);
-    pub const TEXTO: Cor = Cor::rgb(230, 237, 243);
-    pub const APAGADO: Cor = Cor::rgb(139, 148, 158);
-    pub const BRANCO: Cor = Cor::rgb(255, 255, 255);
+    pub const FUNDO: Cor = paleta::FUNDO_ESCURO;
+    pub const LATERAL: Cor = paleta::SUPERFICIE_ESCURA;
+    pub const LINHA: Cor = paleta::SEPARADOR_ESCURO;
+    pub const BORDA: Cor = paleta::BORDA_ESCURO;
+    pub const SELECAO: Cor = paleta::SELECAO;
+    pub const TEXTO: Cor = paleta::TEXTO_CLARO;
+    pub const APAGADO: Cor = paleta::TEXTO_DESABILITADO_ESCURO;
+    pub const BRANCO: Cor = paleta::BRANCO;
 }

@@ -1,40 +1,49 @@
-# Inventário de licenças (dependências Rust)
+# Inventário de licenças
 
-Gerado de `cargo metadata`. Não cobre fontes, ícones, dicionários nem NOTICE.
+Estado auditado em 28/12/2026, branch `fase-1`, commit `601541b`.
 
-| Licença | Pacotes |
-|---|---|
-| MIT OR Apache-2.0 | 260 |
-| MIT | 88 |
-| Apache-2.0 OR MIT | 36 |
-| MIT/Apache-2.0 | 20 |
-| Apache-2.0 | 19 |
-| Unicode-3.0 | 18 |
-| Zlib OR Apache-2.0 OR MIT | 8 |
-| MIT OR Apache-2.0 OR Zlib | 8 |
-| Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | 6 |
-| Unlicense OR MIT | 5 |
-| BSD-3-Clause | 4 |
-| Zlib | 4 |
-| (MIT OR Apache-2.0) AND Unicode-3.0 | 3 |
-| BSL-1.0 | 2 |
-| MIT OR Zlib OR Apache-2.0 | 2 |
-| BSD-3-Clause OR Apache-2.0 | 2 |
-| BSD-3-Clause OR MIT OR Apache-2.0 | 2 |
-| MIT OR Apache-2.0 OR LGPL-2.1-or-later | 2 |
-| BSD-2-Clause OR Apache-2.0 OR MIT | 2 |
-| 0BSD OR MIT OR Apache-2.0 | 1 |
-| BSD-3-Clause/MIT | 1 |
-| MIT / Apache-2.0 | 1 |
-| CC0-1.0 OR MIT-0 OR Apache-2.0 | 1 |
-| Apache-2.0 AND MIT | 1 |
-| (Apache-2.0 OR MIT) AND BSD-3-Clause | 1 |
-| (MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0 | 1 |
-| CC0-1.0 | 1 |
-| (MIT OR Apache-2.0) AND IJG | 1 |
-| ISC | 1 |
-| Apache-2.0/MIT | 1 |
-| Apache-2.0 OR GPL-2.0-only | 1 |
+Este documento registra somente o que foi comprovado no checkout. Ele não substitui os arquivos `LICENSE`/`NOTICE` das origens e não libera distribuição.
 
-## A revisar
-- Nenhum.
+## Código próprio
+
+| Escopo | Licença comprovada | Evidência |
+|---|---|---|
+| Workspace e crates locais (`sioffice`, `si-i18n`, `si-db`, `si-theme`, `si-ui`) | Apache-2.0 | `Cargo.toml` raiz, `LICENSE` e `license.workspace = true`/`license = "Apache-2.0"` nos manifests |
+
+## Dependências Git efetivas
+
+| Família | Pacotes observados | Commit/origem | Licença declarada | Escolha documentada |
+|---|---|---|---|---|
+| WordCraft | `wordcraft-doc`, `wordcraft-docx`, `wordcraft-geom` | `storytold/wordcraft` @ `e9eecb18a2bb6430f630fa8cd52a4695115437cc` | MIT OR Apache-2.0 | Apache-2.0, pendente de preservar aviso da origem |
+| GridCraft | `gridcraft-*` usados pelo app | `storytold/gridcraft` @ `d9eafe113e208b201d84011b4f2a1b250763a7cf` | MIT OR Apache-2.0 | Apache-2.0, pendente de preservar aviso da origem |
+| DeckCraft | `deckcraft-*` usados pelo app | `storytold/deckcraft` @ `abfafff02fcd41fd8309e722e228db94cfff71ff` | MIT OR Apache-2.0 | Apache-2.0, pendente de preservar aviso da origem |
+| PdfCraft | `pdfcraft-*` usados pelo app | `storytold/pdfcraft` @ `e3bdf0c41c4050083fde98a28635af46aff26874` | MIT OR Apache-2.0 | Apache-2.0, pendente de preservar aviso da origem |
+| Craft libs/Hayro/Vello | Transitivos Git no `Cargo.lock` | quatro commits `craft-libs` registrados em `docs/THIRD_PARTY.md` | MIT OR Apache-2.0 ou Apache-2.0 OR MIT | Escolher Apache-2.0, pendente de auditoria de notices/assets |
+
+## Expressões com alternativa copyleft
+
+A metadata efetiva também registra:
+
+- `self_cell`: `Apache-2.0 OR GPL-2.0-only`; a alternativa pretendida é Apache-2.0.
+- `r-efi`: `MIT OR Apache-2.0 OR LGPL-2.1-or-later`; a alternativa pretendida é MIT ou Apache-2.0.
+
+Essas escolhas ainda precisam ser transformadas em política verificável do artefato. Não há evidência, neste arquivo, de que uma distribuição tenha sido montada.
+
+## Fontes e outros ativos
+
+As fontes locais possuem arquivos de licença próprios em `apps/sioffice/assets/fontes/LICENSE-Inter.txt` e `LICENSE-PlusJakartaSans.txt`. Origem, versão e licença dos demais SVG/PNG/ícones não estão centralizadas; ficam pendentes antes de empacotar.
+
+Não há dicionários pt_BR, fixtures externas ou cópias de repositórios em `third_party/` neste checkout.
+
+## Método e limites
+
+Comando executado: `cargo metadata --format-version 1 --locked`. A saída confirmou os nomes, versões, origens Git e campos `license` dos pacotes resolvidos; o `Cargo.lock` confirmou os commits Git. `docs/LICENCAS.md` não é uma lista completa por pacote porque os arquivos de licença e notices das origens ainda não foram preservados localmente.
+
+## Pendências
+
+1. Preservar `LICENSE`/`NOTICE` de cada motor, dos módulos `craft-libs` aplicáveis e dos transitivos que exigirem atribuição.
+2. Gerar inventário completo por pacote, versão, source, licença escolhida, aviso requerido e presença no artefato.
+3. Auditar `hayro-interpret/assets/LICENSE_FOXIT` e qualquer outro asset embutido.
+4. Registrar a proveniência/licença de cada fonte, ícone, SVG, PNG e fixture distribuído.
+5. Manter o GenOffice fora do build e sem cópia de código, assets ou textos.
+6. Só considerar conformidade de distribuição após reconciliar manifests, lockfile, notices e artefato final.
