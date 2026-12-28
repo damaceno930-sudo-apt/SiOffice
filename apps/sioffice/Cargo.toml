@@ -21,3 +21,4 @@ deckcraft-model = { git = "https://github.com/storytold/deckcraft", rev = "abfaf
 deckcraft-pptx = { git = "https://github.com/storytold/deckcraft", rev = "abfafff02fcd41fd8309e722e228db94cfff71ff" }
 pdfcraft-cos = { git = "https://github.com/storytold/pdfcraft", rev = "e3bdf0c41c4050083fde98a28635af46aff26874" }
 pdfcraft-create = { git = "https://github.com/storytold/pdfcraft", rev = "e3bdf0c41c4050083fde98a28635af46aff26874" }
+pdfcraft-render = { git = "https://github.com/storytold/pdfcraft", rev = "e3bdf0c41c4050083fde98a28635af46aff26874" }
