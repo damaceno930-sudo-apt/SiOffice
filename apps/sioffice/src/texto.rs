@@ -4,6 +4,7 @@ use std::io::Write;
 use std::path::Path;
 
 use eframe::egui;
+use si_i18n::Comando;
 #[cfg(test)]
 use wordcraft_doc::{CharProps, Pos};
 use wordcraft_doc::{Document, StoryRef};
@@ -75,7 +76,7 @@ impl Texto {
             ui.label("Arquivo:");
             let campo = egui::TextEdit::singleline(&mut self.caminho);
             ui.add(campo.desired_width(420.0).hint_text("C:\\pasta\\nome.docx"));
-            if ui.button("Abrir").clicked() {
+            if ui.button(Comando::ArquivoAbrir.texto()).clicked() {
                 match abrir(&self.caminho) {
                     Ok(documento) => {
                         self.conteudo = documento.plain_text(StoryRef::Body);
@@ -86,7 +87,7 @@ impl Texto {
                     Err(e) => self.aviso = e,
                 }
             }
-            if ui.button("Salvar como").clicked() {
+            if ui.button(Comando::ArquivoSalvarComo.texto()).clicked() {
                 self.aviso = match salvar(
                     &self.caminho,
                     self.documento.as_ref(),

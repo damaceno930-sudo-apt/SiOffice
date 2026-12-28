@@ -9,6 +9,7 @@ license.workspace = true
 eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
 egui_extras = { version = "0.37", features = ["image"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
+si-i18n = { path = "../../crates/servicos/si-i18n" }
 si-theme = { path = "../../crates/ui/si-theme" }
 si-ui = { path = "../../crates/ui/si-ui" }
 gridcraft-calc = { git = "https://github.com/storytold/gridcraft", rev = "d9eafe113e208b201d84011b4f2a1b250763a7cf" }

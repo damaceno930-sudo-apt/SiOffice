@@ -1,5 +1,6 @@
 //! Tela inicial do SiOffice.
 use eframe::egui::{self, Color32, RichText};
+use si_i18n::Aba;
 use si_theme::{Cor, Modo, Modulo, paleta};
 
 mod apresentacao;
@@ -63,47 +64,47 @@ impl App {
             let (abas, comandos): (&[&str], &[&str]) = match modulo {
                 Modulo::Planilhas => (
                     &[
-                        "Arquivo",
-                        "Início",
-                        "Inserir",
-                        "Fórmulas",
-                        "Dados",
-                        "Revisão",
-                        "Exibir",
+                        Aba::Arquivo.texto(),
+                        Aba::Inicio.texto(),
+                        Aba::Inserir.texto(),
+                        Aba::Formulas.texto(),
+                        Aba::Dados.texto(),
+                        Aba::Revisao.texto(),
+                        Aba::Exibir.texto(),
                     ],
                     &["Colar", "Copiar", "Mesclar", "Moeda (R$)", "AutoSoma"],
                 ),
                 Modulo::Apresentacao => (
                     &[
-                        "Arquivo",
-                        "Início",
-                        "Inserir",
-                        "Design",
-                        "Transições",
-                        "Exibir",
+                        Aba::Arquivo.texto(),
+                        Aba::Inicio.texto(),
+                        Aba::Inserir.texto(),
+                        Aba::Design.texto(),
+                        Aba::Transicoes.texto(),
+                        Aba::Exibir.texto(),
                     ],
                     &["Colar", "Novo Slide", "Layout", "Organizar"],
                 ),
                 Modulo::Pdf => (
                     &[
-                        "Arquivo",
+                        Aba::Arquivo.texto(),
                         "Editar",
-                        "Exibir",
-                        "Objetos",
-                        "Comentários",
-                        "Ferramentas",
+                        Aba::Exibir.texto(),
+                        Aba::Objetos.texto(),
+                        Aba::Comentarios.texto(),
+                        Aba::Ferramentas.texto(),
                     ],
                     &["Abrir", "Salvar", "Editar Texto", "Marca-texto", "Assinar"],
                 ),
                 _ => (
                     &[
-                        "Arquivo",
-                        "Início",
-                        "Inserir",
-                        "Layout",
-                        "Referências",
-                        "Revisão",
-                        "Exibir",
+                        Aba::Arquivo.texto(),
+                        Aba::Inicio.texto(),
+                        Aba::Inserir.texto(),
+                        Aba::Layout.texto(),
+                        Aba::Referencias.texto(),
+                        Aba::Revisao.texto(),
+                        Aba::Exibir.texto(),
                     ],
                     &[
                         "Colar",
@@ -170,5 +171,22 @@ mod testes {
     fn icone_da_janela_abre_e_e_quadrado() {
         let icone = ler_icone();
         assert_eq!(icone.width, icone.height);
+    }
+
+    #[test]
+    fn shell_compoe_abas_com_rotulos_do_catalogo() {
+        let abas = [
+            Aba::Arquivo,
+            Aba::Inicio,
+            Aba::Inserir,
+            Aba::Layout,
+            Aba::Referencias,
+            Aba::Exibir,
+        ];
+        assert!(
+            abas.iter()
+                .all(|aba| !aba.chave().is_empty() && !aba.texto().is_empty())
+        );
+        assert_ne!(Aba::Arquivo.chave(), Aba::Arquivo.texto());
     }
 }

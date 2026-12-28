@@ -4,6 +4,7 @@ use std::sync::Arc;
 
 use eframe::egui;
 use pdfcraft_render::{PageRenderer, RenderConfig, RenderRequest, RequestKind};
+use si_i18n::Comando;
 
 use crate::arquivo;
 
@@ -123,7 +124,13 @@ impl Pdf {
 
     pub fn mostrar(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
-        if ui.button("Abrir o arquivo indicado").clicked() {
+        if ui
+            .button(format!(
+                "{} o arquivo indicado",
+                Comando::ArquivoAbrir.texto()
+            ))
+            .clicked()
+        {
             self.aviso = match fs::read(&self.caminho)
                 .map_err(|e| format!("Não foi possível ler: {e}"))
                 .and_then(|bytes| {

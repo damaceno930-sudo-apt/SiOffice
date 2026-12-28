@@ -4,6 +4,7 @@ use std::io::Write;
 use std::path::Path;
 
 use eframe::egui;
+use si_i18n::Comando;
 
 /// Grava um arquivo novo com a extensão pedida. Nunca sobrescreve.
 pub fn criar(caminho: &str, extensao: &str, bytes: &[u8]) -> Result<(), String> {
@@ -27,7 +28,7 @@ pub fn barra(ui: &mut egui::Ui, caminho: &mut String, exemplo: &str) -> bool {
         ui.label("Arquivo:");
         let campo = egui::TextEdit::singleline(caminho).desired_width(420.0);
         ui.add(campo.hint_text(exemplo));
-        ui.button("Salvar como").clicked()
+        ui.button(Comando::ArquivoSalvarComo.texto()).clicked()
     })
     .inner
 }

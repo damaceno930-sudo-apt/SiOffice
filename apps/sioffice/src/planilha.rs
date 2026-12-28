@@ -3,6 +3,7 @@ use eframe::egui;
 use gridcraft_calc::Calc;
 use gridcraft_core::{CellRef, Value};
 use gridcraft_model::{Cell, Formula, Workbook};
+use si_i18n::Comando;
 
 use crate::arquivo;
 
@@ -190,7 +191,13 @@ fn calcular(celulas: &[String]) -> Vec<String> {
 impl Planilha {
     pub fn mostrar(&mut self, ui: &mut egui::Ui) {
         self.celulas.resize(COLUNAS * LINHAS, String::new());
-        if ui.button("Abrir o arquivo indicado").clicked() {
+        if ui
+            .button(format!(
+                "{} o arquivo indicado",
+                Comando::ArquivoAbrir.texto()
+            ))
+            .clicked()
+        {
             let lido = std::fs::read(&self.caminho)
                 .map_err(|e| format!("Não foi possível ler: {e}"))
                 .and_then(|b| ler(&b));

@@ -5,6 +5,7 @@ use std::sync::Arc;
 use deckcraft_model::text::TextBody;
 use deckcraft_model::{LayoutType, Presentation, defaults};
 use eframe::egui;
+use si_i18n::Comando;
 
 use crate::arquivo;
 
@@ -92,7 +93,13 @@ impl Apresentacao {
         if self.slides.is_empty() {
             self.slides.push(Default::default());
         }
-        if ui.button("Abrir o arquivo indicado").clicked() {
+        if ui
+            .button(format!(
+                "{} o arquivo indicado",
+                Comando::ArquivoAbrir.texto()
+            ))
+            .clicked()
+        {
             let lido = fs::read(&self.caminho)
                 .map_err(|e| format!("Não foi possível ler: {e}"))
                 .and_then(|bytes| abrir(&bytes));
@@ -128,7 +135,7 @@ impl Apresentacao {
             for i in 0..self.slides.len() {
                 ui.selectable_value(&mut self.atual, i, format!("Slide {}", i + 1));
             }
-            if ui.button("Novo slide").clicked() {
+            if ui.button(Comando::ApresentacaoNovoSlide.texto()).clicked() {
                 self.slides.push(Default::default());
                 self.atual = self.slides.len() - 1;
             }

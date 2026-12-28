@@ -3987,6 +3987,7 @@ dependencies = [
  "pdfcraft-cos",
  "pdfcraft-create",
  "pdfcraft-render",
+ "si-i18n",
  "si-theme",
  "si-ui",
  "wordcraft-doc",
