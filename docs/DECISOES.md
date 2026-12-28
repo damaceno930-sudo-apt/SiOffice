@@ -15,7 +15,7 @@
 | ADR-11 | Fontes e ícones: OFL para fontes; Lucide, Phosphor e Material Symbols para UI |
 | ADR-12 | Catálogo de ícones do autor; app de planilhas se chama SiPlanilhas |
 | ADR-13 | Catálogo de ícones versão 2: glifo de PDF de terceiros removido |
-| ADR-14 | Sem extensões próprias; só formatos de mercado |
+| ADR-14 | Sem extensões próprias; só formatos abertos e universais (ver ADR-0021) |
 | ADR-15 | Guia oficial de cores é a referência visual |
 | ADR-16 | Guia versão 2 |
 | ADR-17 | Guia versão 3, vigente, com WCAG e ícones de modelos |

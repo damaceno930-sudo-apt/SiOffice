@@ -6,7 +6,7 @@ pub fn formatar_moeda(centavos: i64) -> String {
     let inteiro = (abs / 100).to_string();
     let mut agrupado = String::new();
     for (i, c) in inteiro.chars().enumerate() {
-        if i > 0 && (inteiro.len() - i) % 3 == 0 {
+        if i > 0 && (inteiro.len() - i).is_multiple_of(3) {
             agrupado.push('.');
         }
         agrupado.push(c);

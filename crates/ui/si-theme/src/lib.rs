@@ -238,3 +238,17 @@ mod testes {
         assert_eq!(Modo::padrao(Modulo::Texto), Modo::Claro);
     }
 }
+
+/// Cores da tela inicial escura, tiradas do protótipo v2.
+pub mod inicio {
+    use super::Cor;
+
+    pub const FUNDO: Cor = Cor::rgb(13, 17, 23);
+    pub const LATERAL: Cor = Cor::rgb(22, 27, 34);
+    pub const LINHA: Cor = Cor::rgb(33, 38, 45);
+    pub const BORDA: Cor = Cor::rgb(45, 51, 59);
+    pub const SELECAO: Cor = Cor::rgb(37, 99, 235);
+    pub const TEXTO: Cor = Cor::rgb(230, 237, 243);
+    pub const APAGADO: Cor = Cor::rgb(139, 148, 158);
+    pub const BRANCO: Cor = Cor::rgb(255, 255, 255);
+}

@@ -1,0 +1,23 @@
+[package]
+name = "sioffice"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+egui_extras = { version = "0.37", features = ["image"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+si-theme = { path = "../../crates/ui/si-theme" }
+si-ui = { path = "../../crates/ui/si-ui" }
+gridcraft-calc = { git = "https://github.com/storytold/gridcraft", rev = "d9eafe113e208b201d84011b4f2a1b250763a7cf" }
+gridcraft-core = { git = "https://github.com/storytold/gridcraft", rev = "d9eafe113e208b201d84011b4f2a1b250763a7cf" }
+gridcraft-model = { git = "https://github.com/storytold/gridcraft", rev = "d9eafe113e208b201d84011b4f2a1b250763a7cf" }
+wordcraft-doc = { git = "https://github.com/storytold/wordcraft", rev = "e9eecb18a2bb6430f630fa8cd52a4695115437cc" }
+wordcraft-docx = { git = "https://github.com/storytold/wordcraft", rev = "e9eecb18a2bb6430f630fa8cd52a4695115437cc" }
+gridcraft-xlsx = { git = "https://github.com/storytold/gridcraft", rev = "d9eafe113e208b201d84011b4f2a1b250763a7cf" }
+deckcraft-model = { git = "https://github.com/storytold/deckcraft", rev = "abfafff02fcd41fd8309e722e228db94cfff71ff" }
+deckcraft-pptx = { git = "https://github.com/storytold/deckcraft", rev = "abfafff02fcd41fd8309e722e228db94cfff71ff" }
+pdfcraft-cos = { git = "https://github.com/storytold/pdfcraft", rev = "e3bdf0c41c4050083fde98a28635af46aff26874" }
+pdfcraft-create = { git = "https://github.com/storytold/pdfcraft", rev = "e3bdf0c41c4050083fde98a28635af46aff26874" }

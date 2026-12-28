@@ -17,3 +17,12 @@ Atualizado em 27/12/2026.
 - Atualizar um upstream: `git subtree pull --prefix=third_party/<nome> <url> <novo-commit> --squash`.
 - O GenOffice não entra no build; só se lê. Não copiar código dele sem checar a licença do arquivo.
 - Os forks dependem de craft-i18n, craft-fonts, craft-pdf e craft-libs. Espelhá-los em third_party/ ao validar o build.
+
+## GridCraft como dependência (motor de cálculo)
+`gridcraft-core`, `-calc` e `-model` (e os módulos que eles usam), de https://github.com/storytold/gridcraft, commit d9eafe1. MIT ou Apache-2.0; o SiOffice usa sob Apache-2.0. Antes de distribuir, incluir o LICENSE e o NOTICE do GridCraft.
+
+## WordCraft como dependência (documentos .docx)
+`wordcraft-doc` e `wordcraft-docx` (e os módulos que eles usam), de https://github.com/storytold/wordcraft, commit e9eecb1. MIT ou Apache-2.0; o SiOffice usa sob Apache-2.0. Antes de distribuir, incluir o LICENSE e o NOTICE do WordCraft.
+
+## Outros motores como dependência
+`gridcraft-xlsx` (commit d9eafe1), `deckcraft-model` e `-pptx` (abfafff), `pdfcraft-cos` e `-create` (e3bdf0c), de github.com/storytold, com os módulos que eles usam. Os quatro apps são MIT ou Apache-2.0. Antes de distribuir, gerar o inventário de licenças de todas as dependências e incluir os NOTICE.

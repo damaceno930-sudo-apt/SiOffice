@@ -16,14 +16,20 @@ const MIGRACOES: &[&str] = &[include_str!("../migracoes/0001_inicial.sql")];
 pub enum ErroBanco {
     Sqlite(rusqlite::Error),
     /// O arquivo foi criado por uma versão mais nova do SiOffice.
-    VersaoFutura { encontrada: usize, suportada: usize },
+    VersaoFutura {
+        encontrada: usize,
+        suportada: usize,
+    },
 }
 
 impl fmt::Display for ErroBanco {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             ErroBanco::Sqlite(e) => write!(f, "erro do SQLite: {e}"),
-            ErroBanco::VersaoFutura { encontrada, suportada } => write!(
+            ErroBanco::VersaoFutura {
+                encontrada,
+                suportada,
+            } => write!(
                 f,
                 "banco na versão {encontrada}, mas esta versão do SiOffice suporta até {suportada}"
             ),
@@ -210,7 +216,10 @@ mod testes {
         assert_eq!(banco.obter_config("idioma").unwrap(), None);
         banco.definir_config("idioma", "pt-BR").unwrap();
         banco.definir_config("idioma", "pt-PT").unwrap();
-        assert_eq!(banco.obter_config("idioma").unwrap().as_deref(), Some("pt-PT"));
+        assert_eq!(
+            banco.obter_config("idioma").unwrap().as_deref(),
+            Some("pt-PT")
+        );
     }
 
     #[test]
@@ -253,8 +262,12 @@ mod testes {
     #[test]
     fn reindexar_substitui_o_conteudo() {
         let mut banco = Banco::em_memoria().unwrap();
-        banco.indexar_documento("/d.docx", "texto", 1, "h1", "Antigo", "alfa").unwrap();
-        banco.indexar_documento("/d.docx", "texto", 2, "h2", "Novo", "beta").unwrap();
+        banco
+            .indexar_documento("/d.docx", "texto", 1, "h1", "Antigo", "alfa")
+            .unwrap();
+        banco
+            .indexar_documento("/d.docx", "texto", 2, "h2", "Novo", "beta")
+            .unwrap();
         assert!(banco.buscar("alfa").unwrap().is_empty());
         assert_eq!(banco.buscar("beta").unwrap(), ["/d.docx"]);
     }

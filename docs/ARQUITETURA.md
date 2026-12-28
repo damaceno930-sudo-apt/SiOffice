@@ -30,12 +30,12 @@ Trait CloudStorage (listar, baixar, enviar, mover, apagar, stat) com backends: N
 ## Formatos
 | App | Principal | Leitura adicional | Modelos |
 |---|---|---|---|
-| SiTexto | .docx | .doc, .odt, .rtf, .html, .md, .txt | .dotx, .ott |
-| SiPlanilhas | .xlsx | .xls, .ods, .csv | .xltx, .ots |
-| SiApresentação | .pptx | .ppt, .odp | .potx, .otp |
+| SiTexto | .docx | .odt, .rtf, .html, .md, .txt | .dotx, .ott |
+| SiPlanilhas | .xlsx | .ods, .csv | .xltx, .ots |
+| SiApresentação | .pptx | .odp | .potx, .otp |
 | SiPDF | .pdf | PDFs com senha | n/d |
 
-Gravação padrão em OOXML; formatos legados só em Salvar como, com aviso. Suporte a ODS, ODP e CSV nos forks ainda precisa ser validado no código.
+Gravação padrão em OOXML; os binários antigos (.doc, .xls, .ppt) não são suportados (ADR-0021). Suporte a ODS, ODP e CSV nos forks ainda precisa ser validado no código.
 
 ## Fontes
 UI: Plus Jakarta Sans e Inter (OFL 1.1). Documentos: Carlito (Calibri), Caladea (Cambria), Liberation (Arial, Times, Courier), todas OFL. Aptos e outras fontes proprietárias não são distribuídas.
