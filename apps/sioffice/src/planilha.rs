@@ -123,6 +123,13 @@ fn montar(celulas: &[String]) -> Workbook {
     livro
 }
 
+/// Recalcula uma cópia antes de exportar, inclusive para workbooks carregados.
+fn exportar(livro: &Workbook) -> Result<Vec<u8>, String> {
+    let mut recalculado = livro.clone();
+    Calc::new().recalc_all(&mut recalculado);
+    gridcraft_xlsx::write_xlsx(&recalculado).map_err(|e| format!("Não foi possível gerar: {e}"))
+}
+
 /// Atualiza apenas o conteúdo editado, preservando o estilo existente da célula.
 fn editar_celula(livro: &mut Workbook, i: usize, texto: &str) {
     if let Some(folha) = livro.sheet_mut(0) {
@@ -149,12 +156,12 @@ fn ponto(i: usize) -> CellRef {
 }
 
 fn gerar(celulas: &[String]) -> Result<Vec<u8>, String> {
-    gridcraft_xlsx::write_xlsx(&montar(celulas)).map_err(|e| format!("Não foi possível gerar: {e}"))
+    exportar(&montar(celulas))
 }
 
 fn gerar_livro(livro: Option<&Workbook>, celulas: &[String]) -> Result<Vec<u8>, String> {
     if let Some(livro) = livro {
-        gridcraft_xlsx::write_xlsx(livro).map_err(|e| format!("Não foi possível gerar: {e}"))
+        exportar(livro)
     } else {
         gerar(celulas)
     }
@@ -268,6 +275,17 @@ mod testes {
         let (livro, _) = gridcraft_xlsx::read_xlsx(&gerar(&c).unwrap()).unwrap();
         let folha = livro.sheets.first().unwrap();
         assert_eq!(folha.value(ponto(1)), Value::Number(10.0));
+    }
+
+    #[test]
+    fn xlsx_exportado_recalcula_formula_antes_do_round_trip() {
+        let mut c = vec![String::new(); COLUNAS * LINHAS];
+        c[0] = "10".into();
+        c[COLUNAS] = "5".into();
+        c[1] = "=SOMA(A1:A2)".into();
+
+        let (livro, _) = gridcraft_xlsx::read_xlsx(&gerar(&c).unwrap()).unwrap();
+        assert_eq!(livro.sheet(0).unwrap().value(ponto(1)), Value::Number(15.0));
     }
 
     #[test]
