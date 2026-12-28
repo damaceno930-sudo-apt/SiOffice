@@ -3,7 +3,7 @@ use std::fs;
 use std::sync::Arc;
 
 use deckcraft_model::text::TextBody;
-use deckcraft_model::{LayoutType, defaults};
+use deckcraft_model::{LayoutType, Presentation, defaults};
 use eframe::egui;
 
 use crate::arquivo;
@@ -11,26 +11,62 @@ use crate::arquivo;
 #[derive(Default)]
 pub struct Apresentacao {
     slides: Vec<(String, String)>,
+    modelo: Option<Presentation>,
     atual: usize,
     caminho: String,
     aviso: String,
 }
 
-fn gerar(slides: &[(String, String)]) -> Result<Vec<u8>, String> {
-    let mut p = defaults::blank_presentation(defaults::WIDE, Default::default(), false);
-    let layout = defaults::layout_of_kind(&p, LayoutType::TitleAndContent)
+fn novo_modelo() -> Result<Presentation, String> {
+    Ok(defaults::blank_presentation(
+        defaults::WIDE,
+        Default::default(),
+        false,
+    ))
+}
+
+fn adicionar_slide(p: &mut Presentation, titulo: &str, corpo: &str) -> Result<(), String> {
+    let layout = defaults::layout_of_kind(p, LayoutType::TitleAndContent)
         .ok_or("Layout de slide não encontrado.")?;
+    let mut slide = defaults::new_slide(p, layout).ok_or("Slides demais.")?;
+    for (forma, texto) in slide.shapes.iter_mut().zip([titulo, corpo]) {
+        forma.text = Some(TextBody::from_text(texto));
+    }
+    p.slides.push(Arc::new(slide));
+    Ok(())
+}
+
+fn modelo_novo(slides: &[(String, String)]) -> Result<Presentation, String> {
+    let mut p = novo_modelo()?;
     for (titulo, corpo) in slides {
-        let mut slide = defaults::new_slide(&mut p, layout).ok_or("Slides demais.")?;
+        adicionar_slide(&mut p, titulo, corpo)?;
+    }
+    Ok(p)
+}
+
+fn atualizar_textos(p: &mut Presentation, slides: &[(String, String)]) -> Result<(), String> {
+    if p.slides.len() > slides.len() {
+        return Err("A apresentação aberta tem mais slides do que a edição atual.".into());
+    }
+    for (slide, (titulo, corpo)) in p.slides.iter_mut().zip(slides) {
+        let slide = Arc::make_mut(slide);
         for (forma, texto) in slide.shapes.iter_mut().zip([titulo, corpo]) {
             forma.text = Some(TextBody::from_text(texto));
         }
-        p.slides.push(Arc::new(slide));
     }
+    for (titulo, corpo) in slides.iter().skip(p.slides.len()) {
+        adicionar_slide(p, titulo, corpo)?;
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+fn gerar(slides: &[(String, String)]) -> Result<Vec<u8>, String> {
+    let p = modelo_novo(slides)?;
     deckcraft_pptx::export(&p).map_err(|e| format!("Não foi possível gerar: {e}"))
 }
 
-fn abrir(bytes: &[u8]) -> Result<Vec<(String, String)>, String> {
+fn abrir(bytes: &[u8]) -> Result<(Presentation, Vec<(String, String)>), String> {
     let p = deckcraft_pptx::import(bytes).map_err(|e| format!("Arquivo inválido: {e}"))?;
     let slides = p
         .slides
@@ -48,7 +84,7 @@ fn abrir(bytes: &[u8]) -> Result<Vec<(String, String)>, String> {
             (titulo, corpo)
         })
         .collect();
-    Ok(slides)
+    Ok((p, slides))
 }
 
 impl Apresentacao {
@@ -61,10 +97,11 @@ impl Apresentacao {
                 .map_err(|e| format!("Não foi possível ler: {e}"))
                 .and_then(|bytes| abrir(&bytes));
             match lido {
-                Ok(slides) if slides.is_empty() => {
+                Ok((_modelo, slides)) if slides.is_empty() => {
                     self.aviso = "A apresentação não tem slides.".into()
                 }
-                Ok(slides) => {
+                Ok((modelo, slides)) => {
+                    self.modelo = Some(modelo);
                     self.slides = slides;
                     self.atual = 0;
                     self.aviso = "Apresentação aberta.".into();
@@ -73,7 +110,17 @@ impl Apresentacao {
             }
         }
         if arquivo::barra(ui, &mut self.caminho, "C:\\pasta\\nome.pptx") {
-            let r = gerar(&self.slides).and_then(|b| arquivo::criar(&self.caminho, "pptx", &b));
+            let r = (|| {
+                let mut modelo = self.modelo.clone().unwrap_or(modelo_novo(&self.slides)?);
+                atualizar_textos(&mut modelo, &self.slides)?;
+                let bytes = deckcraft_pptx::export(&modelo)
+                    .map_err(|e| format!("Não foi possível gerar: {e}"))?;
+                let resultado = arquivo::criar(&self.caminho, "pptx", &bytes);
+                if resultado.is_ok() {
+                    self.modelo = Some(modelo);
+                }
+                resultado
+            })();
             self.aviso = r.err().unwrap_or_else(|| "Apresentação salva.".into());
         }
         ui.label(&self.aviso);
@@ -101,6 +148,21 @@ mod testes {
         let slides = [("Obra".to_string(), "Drywall\nPiso".to_string())];
         let bytes = super::gerar(&slides).unwrap();
         assert!(bytes.starts_with(b"PK"));
-        assert_eq!(super::abrir(&bytes).unwrap(), slides);
+        let (modelo, reabertos) = super::abrir(&bytes).unwrap();
+        assert_eq!(reabertos, slides);
+        assert_eq!(modelo.slides.len(), 1);
+    }
+
+    #[test]
+    fn edicao_textual_reutiliza_modelo_importado() {
+        let slides = [("Original".to_string(), "Corpo".to_string())];
+        let bytes = super::gerar(&slides).unwrap();
+        let (mut modelo, _) = super::abrir(&bytes).unwrap();
+        let editado = [("Editado".to_string(), "Corpo".to_string())];
+        super::atualizar_textos(&mut modelo, &editado).unwrap();
+        let reaberto = super::abrir(&deckcraft_pptx::export(&modelo).unwrap())
+            .unwrap()
+            .1;
+        assert_eq!(reaberto, editado);
     }
 }
