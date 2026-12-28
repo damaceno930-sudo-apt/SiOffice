@@ -12,12 +12,21 @@ pub struct Pdf {
     texto: String,
     caminho: String,
     aviso: String,
-    bytes: Option<Arc<Vec<u8>>>,
-    renderizador: Option<PageRenderer>,
+    modelo: Option<ModeloPdf>,
     pagina_atual: usize,
     total_paginas: usize,
     escala: f32,
     textura: Option<egui::TextureHandle>,
+}
+
+/// Modelo somente leitura: conserva os bytes de origem e o único motor de renderização.
+///
+/// O PdfCraft fixado não expõe um parser público de `pdfcraft_cos::Document` para PDFs
+/// externos; portanto, os bytes são a representação preservável do documento aberto.
+struct ModeloPdf {
+    bytes: Arc<Vec<u8>>,
+    renderizador: PageRenderer,
+    total_paginas: usize,
 }
 
 /// Página A4 em pontos, fonte 12.
@@ -37,6 +46,21 @@ fn validar(bytes: &[u8]) -> Result<(), String> {
 
 fn abrir(bytes: &[u8]) -> Result<String, String> {
     validar(bytes).map(|()| format!("PDF aberto para leitura ({} bytes).", bytes.len()))
+}
+
+fn carregar_modelo(bytes: Vec<u8>) -> Result<ModeloPdf, String> {
+    validar(&bytes)?;
+    let bytes = Arc::new(bytes);
+    let renderizador = PageRenderer::new(Arc::clone(&bytes), RenderConfig::default());
+    let total_paginas = renderizador.page_count();
+    if total_paginas == 0 {
+        return Err("O PDF não contém páginas para visualizar.".into());
+    }
+    Ok(ModeloPdf {
+        bytes,
+        renderizador,
+        total_paginas,
+    })
 }
 
 fn renderizar(
@@ -66,31 +90,29 @@ fn renderizar(
 
 impl Pdf {
     fn carregar(&mut self, bytes: Vec<u8>, ctx: &egui::Context) -> Result<String, String> {
-        validar(&bytes)?;
-        let compartilhados = Arc::new(bytes);
-        let mut renderizador =
-            PageRenderer::new(Arc::clone(&compartilhados), RenderConfig::default());
-        let total_paginas = renderizador.page_count();
-        if total_paginas == 0 {
-            return Err("O PDF não contém páginas para visualizar.".into());
-        }
-        let textura = renderizar(&mut renderizador, 0, self.escala, ctx)?;
-        self.bytes = Some(compartilhados);
-        self.renderizador = Some(renderizador);
+        let mut modelo = carregar_modelo(bytes)?;
+        let textura = renderizar(&mut modelo.renderizador, 0, self.escala, ctx)?;
+        self.total_paginas = modelo.total_paginas;
+        self.modelo = Some(modelo);
         self.pagina_atual = 0;
-        self.total_paginas = total_paginas;
         self.textura = Some(textura);
         Ok(format!(
-            "PDF aberto para leitura ({} páginas).",
-            total_paginas
+            "PDF aberto para leitura ({} páginas, {} bytes preservados).",
+            self.total_paginas,
+            self.modelo.as_ref().map_or(0, |modelo| modelo.bytes.len())
         ))
     }
 
     fn renderizar_pagina(&mut self, ctx: &egui::Context) {
-        let Some(renderizador) = self.renderizador.as_mut() else {
+        let Some(modelo) = self.modelo.as_mut() else {
             return;
         };
-        self.textura = match renderizar(renderizador, self.pagina_atual, self.escala, ctx) {
+        self.textura = match renderizar(
+            &mut modelo.renderizador,
+            self.pagina_atual,
+            self.escala,
+            ctx,
+        ) {
             Ok(textura) => Some(textura),
             Err(erro) => {
                 self.aviso = erro;
@@ -167,6 +189,21 @@ mod testes {
         let bytes = super::gerar("Orçamento da obra").unwrap();
         assert!(bytes.starts_with(b"%PDF"));
         assert!(super::abrir(&bytes).unwrap().contains("PDF aberto"));
+    }
+
+    #[test]
+    fn rejeita_bytes_que_apenas_parecem_pdf() {
+        let bytes = b"%PDF-1.7\nentrada truncada";
+        assert!(super::validar(bytes).is_ok());
+        assert!(super::carregar_modelo(bytes.to_vec()).is_err());
+    }
+
+    #[test]
+    fn modelo_preserva_bytes_e_reutiliza_renderizador() {
+        let bytes = super::gerar("Modelo preservado").unwrap();
+        let modelo = super::carregar_modelo(bytes.clone()).unwrap();
+        assert_eq!(modelo.bytes.as_slice(), bytes.as_slice());
+        assert!(modelo.total_paginas > 0);
     }
 
     #[test]
