@@ -1,4 +1,5 @@
-//! SiApresentação: slides com título e tópicos, gravados em `.pptx` pelo DeckCraft.
+//! SiApresentação: slides com título e tópicos, lidos e gravados em `.pptx` pelo DeckCraft.
+use std::fs;
 use std::sync::Arc;
 
 use deckcraft_model::text::TextBody;
@@ -29,10 +30,47 @@ fn gerar(slides: &[(String, String)]) -> Result<Vec<u8>, String> {
     deckcraft_pptx::export(&p).map_err(|e| format!("Não foi possível gerar: {e}"))
 }
 
+fn abrir(bytes: &[u8]) -> Result<Vec<(String, String)>, String> {
+    let p = deckcraft_pptx::import(bytes).map_err(|e| format!("Arquivo inválido: {e}"))?;
+    let slides = p
+        .slides
+        .iter()
+        .map(|slide| {
+            let textos: Vec<String> = slide
+                .shapes
+                .iter()
+                .filter_map(|shape| shape.text.as_ref().map(TextBody::text))
+                .filter(|texto| !texto.is_empty())
+                .collect();
+            let mut textos = textos.into_iter();
+            let titulo = textos.next().unwrap_or_default();
+            let corpo = textos.collect::<Vec<_>>().join("\n");
+            (titulo, corpo)
+        })
+        .collect();
+    Ok(slides)
+}
+
 impl Apresentacao {
     pub fn mostrar(&mut self, ui: &mut egui::Ui) {
         if self.slides.is_empty() {
             self.slides.push(Default::default());
+        }
+        if ui.button("Abrir o arquivo indicado").clicked() {
+            let lido = fs::read(&self.caminho)
+                .map_err(|e| format!("Não foi possível ler: {e}"))
+                .and_then(|bytes| abrir(&bytes));
+            match lido {
+                Ok(slides) if slides.is_empty() => {
+                    self.aviso = "A apresentação não tem slides.".into()
+                }
+                Ok(slides) => {
+                    self.slides = slides;
+                    self.atual = 0;
+                    self.aviso = "Apresentação aberta.".into();
+                }
+                Err(e) => self.aviso = e,
+            }
         }
         if arquivo::barra(ui, &mut self.caminho, "C:\\pasta\\nome.pptx") {
             let r = gerar(&self.slides).and_then(|b| arquivo::criar(&self.caminho, "pptx", &b));
@@ -59,8 +97,10 @@ impl Apresentacao {
 #[cfg(test)]
 mod testes {
     #[test]
-    fn gera_pptx() {
+    fn salva_e_reabre_pptx() {
         let slides = [("Obra".to_string(), "Drywall\nPiso".to_string())];
-        assert!(super::gerar(&slides).unwrap().starts_with(b"PK"));
+        let bytes = super::gerar(&slides).unwrap();
+        assert!(bytes.starts_with(b"PK"));
+        assert_eq!(super::abrir(&bytes).unwrap(), slides);
     }
 }
