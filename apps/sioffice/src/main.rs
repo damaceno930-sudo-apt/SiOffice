@@ -1,6 +1,6 @@
 //! Tela inicial do SiOffice.
 use eframe::egui::{self, Color32, RichText};
-use si_theme::{paleta, Cor, Modulo};
+use si_theme::{Cor, Modo, Modulo, paleta};
 
 mod apresentacao;
 mod arquivo;
@@ -29,39 +29,37 @@ struct App {
 }
 
 impl App {
-    fn inicio(&mut self, ctx: &egui::Context) {
+    fn inicio(&mut self, ui: &mut egui::Ui) {
         egui::CentralPanel::default()
             .frame(egui::Frame::new())
-            .show(ctx, |ui| {
+            .show(ui, |ui| {
                 if let Some(modulo) = inicio::mostrar(ui) {
                     self.aberto = Some(modulo);
                 }
             });
     }
 
-    fn editor(&mut self, ctx: &egui::Context, modulo: Modulo) {
+    fn editor(&mut self, ui: &mut egui::Ui, modulo: Modulo) {
         let branco = cor(paleta::BRANCO);
-        let escuro = modulo == Modulo::Pdf;
-        ctx.set_visuals(if escuro {
-            egui::Visuals::dark()
+        let modo = if modulo == Modulo::Pdf {
+            Modo::Escuro
         } else {
-            egui::Visuals::light()
-        });
+            Modo::Claro
+        };
+        si_ui::aplicar_tema(ui.ctx(), modulo, modo);
         let barra = egui::Frame::new()
             .fill(cor(modulo.destaque()))
             .inner_margin(8);
-        egui::TopBottomPanel::top("titulo")
-            .frame(barra)
-            .show(ctx, |ui| {
-                ui.horizontal(|ui| {
-                    if ui.button("Início").clicked() {
-                        self.aberto = None;
-                    }
-                    let titulo = format!("Sem título - {}", modulo.nome());
-                    ui.label(RichText::new(titulo).strong().color(branco));
-                });
+        egui::Panel::top("titulo").frame(barra).show(ui, |ui| {
+            ui.horizontal(|ui| {
+                if ui.button("Início").clicked() {
+                    self.aberto = None;
+                }
+                let titulo = format!("Sem título - {}", modulo.nome());
+                ui.label(RichText::new(titulo).strong().color(branco));
             });
-        egui::TopBottomPanel::top("faixa").show(ctx, |ui| {
+        });
+        egui::Panel::top("faixa").show(ui, |ui| {
             let (abas, comandos): (&[&str], &[&str]) = match modulo {
                 Modulo::Planilhas => (
                     &[
@@ -127,7 +125,7 @@ impl App {
                 ui.separator();
             }
         });
-        egui::CentralPanel::default().show(ctx, |ui| match modulo {
+        egui::CentralPanel::default().show(ui, |ui| match modulo {
             Modulo::Planilhas => self.planilha.mostrar(ui),
             Modulo::Texto => self.texto.mostrar(ui),
             Modulo::Apresentacao => self.apresentacao.mostrar(ui),
@@ -138,13 +136,10 @@ impl App {
 }
 
 impl eframe::App for App {
-    fn update(&mut self, ctx: &egui::Context, _: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, _: &mut eframe::Frame) {
         match self.aberto {
-            Some(modulo) => self.editor(ctx, modulo),
-            None => {
-                ctx.set_visuals(egui::Visuals::dark());
-                self.inicio(ctx);
-            }
+            Some(modulo) => self.editor(ui, modulo),
+            None => self.inicio(ui),
         }
     }
 }

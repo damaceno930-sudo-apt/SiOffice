@@ -7,7 +7,7 @@
 use std::fmt;
 use std::path::Path;
 
-use rusqlite::{params, Connection};
+use rusqlite::{Connection, params};
 
 /// Migrações em ordem. O índice + 1 é o valor de `PRAGMA user_version`.
 const MIGRACOES: &[&str] = &[include_str!("../migracoes/0001_inicial.sql")];

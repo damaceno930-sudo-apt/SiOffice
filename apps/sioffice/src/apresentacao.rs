@@ -2,7 +2,7 @@
 use std::sync::Arc;
 
 use deckcraft_model::text::TextBody;
-use deckcraft_model::{defaults, LayoutType};
+use deckcraft_model::{LayoutType, defaults};
 use eframe::egui;
 
 use crate::arquivo;

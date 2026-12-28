@@ -1,6 +1,6 @@
 //! Tela inicial, com as medidas do protótipo `sioffice_inicio_v2.html`.
-use eframe::egui::{self, pos2, vec2, Align2, FontFamily, FontId, Pos2, Rect, Stroke};
-use si_theme::{inicio, Cor, Modulo};
+use eframe::egui::{self, Align2, FontFamily, FontId, Pos2, Rect, Stroke, pos2, vec2};
+use si_theme::{Cor, Modulo, inicio};
 
 use crate::cor;
 
@@ -94,7 +94,7 @@ pub fn mostrar(ui: &mut egui::Ui) -> Option<Modulo> {
         if i == 0 {
             p.rect_filled(area, 8.0, cor(inicio::SELECAO));
         } else {
-            ui.interact(area, ui.id().with(nome), egui::Sense::hover())
+            ui.interact(area, ui.scope_id().with(nome), egui::Sense::hover())
                 .on_hover_text("Ainda não implementado");
         }
         let marca =
@@ -143,7 +143,7 @@ pub fn mostrar(ui: &mut egui::Ui) -> Option<Modulo> {
     for (i, (modulo, nome, desenho)) in cartoes.into_iter().enumerate() {
         let canto = pos2(x + i as f32 * (largura + 24.0), o.y + 72.0);
         let area = Rect::from_min_size(canto, vec2(largura, 193.0));
-        let r = ui.interact(area, ui.id().with(nome), egui::Sense::click());
+        let r = ui.interact(area, ui.scope_id().with(nome), egui::Sense::click());
         let fundo = if r.hovered() {
             inicio::LINHA
         } else {

@@ -36,8 +36,10 @@ impl Pdf {
 mod testes {
     #[test]
     fn gera_pdf_com_acentos() {
-        assert!(super::gerar("Orçamento da obra")
-            .unwrap()
-            .starts_with(b"%PDF"));
+        assert!(
+            super::gerar("Orçamento da obra")
+                .unwrap()
+                .starts_with(b"%PDF")
+        );
     }
 }
