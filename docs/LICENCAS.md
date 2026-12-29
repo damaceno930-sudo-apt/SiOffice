@@ -1,6 +1,6 @@
 # Inventário de licenças
 
-Estado auditado em 28/12/2026, branch `fase-1`, commit `601541b`.
+Estado auditado em 29/12/2026, branch `fase-1`, após a reconciliação A2.
 
 Este documento registra somente o que foi comprovado no checkout. Ele não substitui os arquivos `LICENSE`/`NOTICE` das origens e não libera distribuição.
 
@@ -31,17 +31,17 @@ Essas escolhas ainda precisam ser transformadas em política verificável do art
 
 ## Fontes e outros ativos
 
-As fontes locais possuem arquivos de licença próprios em `apps/sioffice/assets/fontes/LICENSE-Inter.txt` e `LICENSE-PlusJakartaSans.txt`. Origem, versão e licença dos demais SVG/PNG/ícones não estão centralizadas; ficam pendentes antes de empacotar.
+As fontes locais possuem arquivos de licença próprios em `apps/sioffice/assets/fontes/LICENSE-Inter.txt` e `LICENSE-PlusJakartaSans.txt`. Foram enumerados 34 ativos em `assets/` e `apps/sioffice/assets/`, com hash SHA-256 no inventário `docs/agentes/fase-2-3/evidencias/p1/2026-12-29-inventario-licencas.tsv`. Origem, versão e licença dos demais SVG/PNG/ícones não estão centralizadas; ficam pendentes antes de empacotar.
 
 Não há dicionários pt_BR, fixtures externas ou cópias de repositórios em `third_party/` neste checkout.
 
 ## Método e limites
 
-Comando executado: `cargo metadata --format-version 1 --locked`. A saída confirmou os nomes, versões, origens Git e campos `license` dos pacotes resolvidos; o `Cargo.lock` confirmou os commits Git. `docs/LICENCAS.md` não é uma lista completa por pacote porque os arquivos de licença e notices das origens ainda não foram preservados localmente.
+Comandos executados: `cargo metadata --format-version 1 --locked`, busca de `LICENSE*`/`NOTICE*`/`COPYING*` nos checkouts Git e enumeração com SHA-256 dos ativos. O inventário reproduzível contém 498 linhas de pacotes e 34 ativos. O resultado detalhado está em `docs/agentes/fase-2-3/evidencias/p1/2026-12-29-inventario-licencas.tsv`; os arquivos de licença e notices das origens ainda não foram preservados localmente.
 
 ## Pendências
 
-1. Preservar `LICENSE`/`NOTICE` de cada motor, dos módulos `craft-libs` aplicáveis e dos transitivos que exigirem atribuição.
+1. Preservar `LICENSE`/`NOTICE` de cada motor, dos módulos `craft-libs` aplicáveis e dos transitivos que exigirem atribuição; a busca local não encontrou esses arquivos nos checkouts Git.
 2. Gerar inventário completo por pacote, versão, source, licença escolhida, aviso requerido e presença no artefato.
 3. Auditar `hayro-interpret/assets/LICENSE_FOXIT` e qualquer outro asset embutido.
 4. Registrar a proveniência/licença de cada fonte, ícone, SVG, PNG e fixture distribuído.
