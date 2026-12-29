@@ -1,0 +1,4 @@
+SiOffice commit: f7f6db7e6633818328bd4d7308d4e8d4c145df7a
+Arquitetura: aarch64
+Node: v22.23.4
+GenOffice: genoffice 0.10.0

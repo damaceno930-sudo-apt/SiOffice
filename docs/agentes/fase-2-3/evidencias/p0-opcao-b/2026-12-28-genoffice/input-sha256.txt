@@ -1,0 +1,7 @@
+b920708e8cc025a22c3151a633e62cc4496b6dbb87fca8d57ec1c70af6ed8005  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-28-genoffice/fixtures/deck.json
+1408b21a8e54942655368d4d2c39cc34d612f6b82abaa0be98152bdf20e026bd  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-28-genoffice/fixtures/document.md
+436f261b2e2b1276e110eb879e7a44e68615636aba38c2d957e161bb4890cda6  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-28-genoffice/fixtures/input.docx
+5f30b18ae68f907a8f225f6cdbd3f8b78c2d3e9beb0e3731bfbc3575449bc606  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-28-genoffice/fixtures/input.pdf
+57fce1b7195b0d72ee850eb065cda87718275a3ae28ed4a7ee26830852209306  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-28-genoffice/fixtures/input.pptx
+da66f3192736aecec975ca17518340317fc6ccdb8c1f0cb9b900576d96e42086  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-28-genoffice/fixtures/input.xlsx
+31d79a574272fde1eb10bff561d10c3af70ed81edd097543540b218645fc3e5a  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-28-genoffice/fixtures/workbook.json

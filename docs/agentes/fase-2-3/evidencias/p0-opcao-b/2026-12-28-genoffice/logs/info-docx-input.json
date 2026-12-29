@@ -1,0 +1,13 @@
+docx · 4 blocks, 1 headings, 0 tables
+  path: /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-28-genoffice/fixtures/input.docx
+  format: docx
+  size_bytes: 4210
+  modified: 2026-12-29T01:18:57.204Z
+  blocks: 4
+  block_types: {"heading":1,"paragraph":2,"passthrough":1}
+  headings: [{"level":1,"text":"Relatório Sintético SiOffice"}]
+  comments: 0
+  footnotes: 0
+  endnotes: 0
+  protected: false
+  properties: {"core":{"revision":"1","created":"2026-12-29T01:18:57Z","modified":"2026-12-29T01:18:57Z"},"app":{"template":"Normal.dotm","application":"GenOffice","appVersion":"0.1000"},"custom":{},"customTypes":{}}

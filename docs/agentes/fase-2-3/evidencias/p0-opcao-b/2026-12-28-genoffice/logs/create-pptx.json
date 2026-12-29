@@ -1,0 +1,7 @@
+created input.pptx (2 slides)
+  output: /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-28-genoffice/fixtures/input.pptx
+  via: deck spec
+  issues: []
+  imageFailures: []
+  next: genoffice slides audit <file> for the geometry audit; genoffice slides render <file> --out <dir> for PNGs; genoffice slides replace <file> --slide n --spec <page.json> to rebuild one page
+  audit: {"counts":{"error":0,"warning":0},"issues":[],"slides":[{"slide":0,"id":"s_1","issues":[]},{"slide":1,"id":"s_2","issues":[]}]}
