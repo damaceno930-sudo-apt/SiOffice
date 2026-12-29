@@ -59,7 +59,7 @@ ODP -> LibreOffice PPTX
 PPTX resultante -> deckcraft_pptx::import
 ```
 
-Resultado: **aprovado no escopo coberto**. O título `SiOffice QA` e o corpo `Round-trip LibreOffice` foram reabertos pelo DeckCraft após a ida e volta.
+Resultado: **aprovado no escopo coberto**. O título `SiOffice QA` e o corpo `Round-trip LibreOffice` foram reabertos pelo DeckCraft após a ida e volta. Em rodada complementar de 29/12/2026, o output GenOffice com tabela passou por `PPTX → ODP → PPTX` no LibreOffice e foi reaberto pelo adaptador corrigido com `Item | Valor`, `A | 10` e `B | 5`; evidência persistida em `evidencias/p0-opcao-b/2026-12-29-libreoffice-pptx/`.
 
 ### PDF
 
@@ -104,7 +104,7 @@ O P0 permanece **BLOQUEADO** porque ainda falta:
 
 1. ida e volta equivalente no Microsoft Office;
 2. comparação visual e manual completa;
-3. fixtures com múltiplas abas, estilos, objetos e estruturas fora do subconjunto mínimo;
+3. fixtures com múltiplas abas, estilos, objetos e estruturas fora do subconjunto mínimo; a tabela PPTX coberta na rodada complementar passou, mas a comparação de propriedades ainda é limitada;
 4. correção ou classificação formal da lacuna de recálculo do GridCraft;
 5. sentença formal do Juiz após a matriz completa de evidências.
 

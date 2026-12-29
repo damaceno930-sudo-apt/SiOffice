@@ -30,13 +30,13 @@ O plano exige, antes da Fase 2, evidência de ida e volta dos formatos principai
 - Esses testes não substituem a abertura e o salvamento em aplicativos externos.
 - A rodada GenOffice de 28/12/2026 executou uma matriz externa real no CLI `0.10.0` em ARM64.
 - A reabertura posterior pelos adaptadores reais confirmou DOCX no WordCraft, XLSX no GridCraft e a validação/rejeição esperada no PdfCraft.
-- O DeckCraft preservou a tabela do segundo slide como `ShapeKind::Table`; o adaptador SiOffice passou a extrair e reabrir `Item`, `Valor`, `A | 10` e `B | 5`, inclusive após exportação e nova reabertura.
+- O DeckCraft preservou a tabela do segundo slide como `ShapeKind::Table`; o adaptador SiOffice passou a extrair e reabrir `Item`, `Valor`, `A | 10` e `B | 5`, inclusive após exportação e nova reabertura. A mesma tabela também passou pelo round-trip externo LibreOffice `PPTX → ODP → PPTX` e foi reaberta com sucesso pelo adaptador; evidência em `evidencias/p0-opcao-b/2026-12-29-libreoffice-pptx/RELATORIO.md`.
 - Todos os casos permanecem classificados como `parcial`, conforme o relatório da rodada.
 
 ## O que permanece pendente
 
 1. **Aberto:** gerar ou reunir fixtures reais licenciadas para DOCX, XLSX, PPTX e PDF/ODF conforme o escopo efetivo.
-2. **Aberto:** ampliar a rodada do LibreOffice 24.2.7.2 com fixtures persistidas/licenciadas e operações abrir → editar → salvar → reabrir, registrando arquivos, operações e avisos; a rodada sintética inicial já está documentada.
+2. **Aberto:** ampliar a rodada do LibreOffice 24.2.7.2 com fixtures persistidas/licenciadas e operações abrir → editar → salvar → reabrir, registrando arquivos, operações e avisos; as rodadas sintéticas estão documentadas, incluindo o round-trip PPTX complementar de 29/12/2026.
 3. **Aberto:** ampliar a comparação PPTX para temas, notas, imagens, relações, propriedades e fixtures licenciadas; a falha textual da tabela coberta nesta rodada foi corrigida.
 4. **Aberto:** ampliar a comparação de conteúdo e propriedades cobertas, sem declarar preservação não testada.
 5. **Aberto:** registrar o laudo do Carrasco e a sentença formal do Juiz.

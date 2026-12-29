@@ -1,0 +1,3 @@
+5952496ce969f22865d95890eb98d17b3dfb04db11ad42d4103b95b7f1572762  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-29-libreoffice-pptx/input/genoffice-output.pptx
+564d820d272f934d0d2da0eec7b6724097b81b7900ccf305e39489fc956d4a83  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-29-libreoffice-pptx/outputs/genoffice-output.odp
+912fe462f90f3592029fed79ef13ff5d3c6ace6a9aaa3854b20ebf531ca57359  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-29-libreoffice-pptx/outputs/genoffice-output.pptx
