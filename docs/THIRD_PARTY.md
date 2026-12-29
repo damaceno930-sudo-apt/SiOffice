@@ -1,6 +1,6 @@
 # Código e dependências de terceiros
 
-Estado auditado em 28/12/2026, branch `fase-1`, commit `601541b`.
+Estado auditado em 29/12/2026, branch `fase-1`, antes do commit desta reconciliação.
 
 Este arquivo descreve as origens efetivamente resolvidas pelo Cargo. Ele não afirma que os repositórios foram copiados para `third_party/`: esse diretório não existe neste checkout. Nenhum código, licença ou aviso de terceiros foi copiado nesta atualização.
 
@@ -35,6 +35,6 @@ A presença dessas expressões não foi tratada como aprovação de distribuiç�
 2. Preservar `LICENSE` e `NOTICE` dos quatro motores, dos commits efetivos de `craft-libs` e dos transitivos que exigirem aviso.
 3. Reconciliar qualquer atualização de commit entre manifests, `Cargo.lock` e este arquivo.
 4. Gerar inventário por pacote, versão, origem, licença escolhida e presença no artefato; registrar fontes e ativos separadamente.
-5. Não usar `scripts/importar-bases.sh` como release: ele contém `git commit` implícito e usa commits divergentes dos manifests atuais.
+5. `scripts/importar-bases.sh` agora usa os commits efetivos dos manifests, não adiciona GenOffice e não executa `git commit`; a preservação de LICENSE/NOTICE ainda precisa ser concluída antes de distribuição.
 
 A evidência desta atualização foi obtida com `cargo metadata --format-version 1 --locked`, inspeção de `Cargo.toml`, `apps/sioffice/Cargo.toml`, `Cargo.lock` e verificação da ausência de `third_party/`.
