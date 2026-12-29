@@ -6,7 +6,6 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
-eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
 egui_extras = { version = "0.37", features = ["image"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
 si-i18n = { path = "../../crates/servicos/si-i18n" }
@@ -23,3 +22,9 @@ deckcraft-pptx = { git = "https://github.com/storytold/deckcraft", rev = "abfaff
 pdfcraft-cos = { git = "https://github.com/storytold/pdfcraft", rev = "e3bdf0c41c4050083fde98a28635af46aff26874" }
 pdfcraft-create = { git = "https://github.com/storytold/pdfcraft", rev = "e3bdf0c41c4050083fde98a28635af46aff26874" }
 pdfcraft-render = { git = "https://github.com/storytold/pdfcraft", rev = "e3bdf0c41c4050083fde98a28635af46aff26874" }
+
+[target.'cfg(unix)'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow"] }

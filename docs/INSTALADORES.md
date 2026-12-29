@@ -150,7 +150,7 @@ rustup default 1.95.0-x86_64-pc-windows-msvc
 cargo build --release --locked -p sioffice
 ```
 
-A configuração atual de `eframe` precisa ser validada no Windows antes de fixar o workflow: os recursos gráficos `x11` e `wayland` presentes no manifest são específicos de Linux e podem exigir condicionamento por target. A correção deve ser feita no `Cargo.toml` antes de chamar o instalador Windows de suportado; não mascarar uma falha de compilação no CI.
+A configuração do `eframe` agora é condicionada por target no `Cargo.toml`: Linux usa `glow`, `x11` e `wayland`; Windows usa `glow` sem os backends Linux. Isso remove a dependência indevida de `x11`/`wayland` no grafo Windows. A compilação e o instalador Windows ainda precisam ser validados em runner/VM Windows real antes de declarar suporte.
 
 ### Formato do instalador
 
