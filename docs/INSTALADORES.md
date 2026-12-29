@@ -2,15 +2,17 @@
 
 ## Objetivo e plataformas suportadas
 
-A distribuição principal do SiOffice terá quatro artefatos nativos:
+A distribuição principal do SiOffice terá quatro artefatos nativos. Para Ubuntu, o formato `.deb` é obrigatório e constitui o único formato de instalação Linux documentado para essa plataforma:
 
 | Plataforma | Arquitetura | Artefato planejado | Ambiente de construção recomendado |
 |---|---:|---|---|
-| Ubuntu | AMD64/x86_64 | pacote `.deb` | runner Ubuntu x86_64 ou máquina Ubuntu da mesma família da imagem-alvo |
+| Ubuntu | AMD64/x86_64 | **pacote `.deb` obrigatório** | runner Ubuntu x86_64 ou máquina Ubuntu da mesma família da imagem-alvo |
 | Fedora | AMD64/x86_64 | pacote `.rpm` | runner Fedora x86_64 ou container Fedora da imagem-alvo |
 | Windows 10 ou posterior | x64 | instalador `.msi` ou `.exe` assinado | runner Windows x64, compilação nativa MSVC |
 
 O requisito de compatibilidade é **Ubuntu AMD64**, **Fedora AMD64** e **Windows 10 x64 ou posterior**. A versão exata de Ubuntu/Fedora deve ser fixada na matriz de release de cada versão do SiOffice; não se deve inferir compatibilidade de uma distribuição a partir de outra.
+
+Para Ubuntu, não publicar `.rpm`, AppImage ou arquivo compactado como substituto do instalador principal. Esses formatos só podem ser considerados em uma decisão futura separada e não alteram o requisito de entrega `.deb`.
 
 > Estado atual: o checkout ainda não contém scripts de empacotamento nem instaladores. O workflow existente (`.github/workflows/ci.yml`) executa somente `scripts/auditar.sh`. Este documento descreve a implementação planejada e os critérios de aceite; não declara artefatos já produzidos.
 
