@@ -3,7 +3,7 @@
 **Data:** 28/12/2026
 **Repositório:** `/home/ubuntu/SiOffice`
 **Branch:** `fase-1`
-**Commit do SiOffice:** `f7f6db7e6633818328bd4d7308d4e8d4c145df7a`
+**Commit do SiOffice na formalização da Opção B:** `f7f6db7e6633818328bd4d7308d4e8d4c145df7a`
 **Ambiente:** Linux ARM64 (`aarch64`), Node `v22.23.4`
 **GenOffice:** CLI compilado do commit público `77a0e5fa8fdc05dc1ef3b29012a2d8caabbfb29d`, versão `0.10.0`
 **CLI SHA-256:** `f412536d8893c1d78eb3ca8079d7c0cf92843b1e69c93e17e8c2f57e0c4af6cd`
@@ -15,27 +15,30 @@ O GenOffice não foi adicionado ao workspace Cargo, ao build, ao CI ou aos insta
 
 As fixtures foram sintéticas e originais desta rodada, persistidas neste diretório. Não são fixtures licenciadas de terceiros. Os hashes de entradas e saídas estão em `input-sha256.txt` e `all-sha256.txt`; os logs brutos estão em `logs/`.
 
-A sequência executada foi abrir/ler → editar → salvar nova cópia → reabrir/ler novamente no GenOffice. A reabertura posterior pelos adaptadores do SiOffice não foi automatizada nesta rodada; por isso nenhum caso é promovido a `suportado`.
+A sequência externa foi abrir/ler → editar → salvar nova cópia → reabrir/ler novamente no GenOffice. Em seguida, os outputs foram reabertos pelos adaptadores reais do SiOffice: WordCraft (`texto.rs`), GridCraft (`planilha.rs`), DeckCraft (`apresentacao.rs`) e PdfCraft (`pdf.rs`). O harness foi temporário, restaurado imediatamente ao conteúdo do `HEAD` e não entrou como alteração de fonte.
 
 ## Matriz executada
 
-| Formato | Operação real | Resultado observado | Estado | Limitação que impede `suportado` |
+| Formato | Operação real | Reabertura pelo adaptador SiOffice | Estado | Limitação observada |
 |---|---|---|---|---|
-| DOCX | `replace_blocks` alterou o segundo bloco; saída salva em `outputs/output.docx`; saída reaberta com `docs read --full` | Cabeçalho preservado; texto editado preservado; parágrafo não editado preservado; 3 blocos | `parcial` | Não houve reabertura do output pelo SiOffice nesta rodada; estilos, relações, cabeçalho/rodapé e metadados não foram comparados integralmente |
-| XLSX | Célula `B2`: `10 → 12`; fórmula `C2 = B2*2` reaplicada; saída salva em `outputs/output.xlsx`; sidecar recalculou e reabriu | Fórmulas `C2`/`C3` preservadas; resultados `24`/`10`; `B3` permaneceu `5` | `parcial` | Não houve reabertura do output pelo SiOffice; formatos, dimensões, abas fora da faixa e propriedades avançadas não foram cobertos |
-| PPTX | `findReplace` alterou o texto do primeiro slide; saída salva em `outputs/output.pptx`; 2 slides reabertos; auditoria geométrica executada | Texto editado preservado; título e tabela preservados; 2 slides; auditoria sem erros/avisos | `parcial` | Não houve reabertura do output pelo SiOffice; tema, notas, imagens, relações e propriedades completas não foram comparados |
-| PDF | PDF lido com `pdf read --full`; texto, 1 página, dimensões e metadados observados; conversão PDF → DOCX executada; DOCX convertido reaberto | Texto extraído; 1 página A4; conversão para DOCX sem avisos; saída lida pelo GenOffice | `parcial` | O contrato PDF atual não autoriza afirmar edição preservável nem equivalência visual pixel a pixel; PDF original não foi reaberto pelo SiOffice |
+| DOCX | `replace_blocks` alterou o segundo bloco; saída salva em `outputs/output.docx`; saída reaberta com `docs read --full` | WordCraft encontrou `Texto editado pelo GenOffice` e `Parágrafo não editado`; texto do corpo com 168 caracteres | `parcial` | Estilos, relações, cabeçalho/rodapé e metadados não foram comparados integralmente; fixtures ainda são sintéticas |
+| XLSX | `B2: 10 → 12`; fórmula `C2 = B2*2`; saída salva em `outputs/output.xlsx`; sidecar recalculou e reabriu | GridCraft encontrou `B2 = 12`, fórmula `C2 =B2*2`, valor recalculado `24` e `fora = 0` | `parcial` | Formatos, dimensões, abas fora da faixa e propriedades avançadas não foram cobertos; fixtures ainda são sintéticas |
+| PPTX | `findReplace` alterou o primeiro slide; saída salva em `outputs/output.pptx`; 2 slides reabertos; auditoria geométrica sem erros/avisos | DeckCraft reabriu 2 slides; primeiro título/corpo preservados. O segundo foi devolvido como `("", "")`, com `shapes=1` e texto `None` | `parcial com falha observada` | O conteúdo/tabela do segundo slide não foi exposto pelo adaptador; tema, notas, imagens, relações e propriedades completas não foram comparados |
+| PDF | PDF lido com `pdf read --full`; conversão PDF → DOCX executada; `output-from-pdf.docx` persistido | PdfCraft rejeitou corretamente `output-from-pdf.docx` como não-PDF; a fixture `input.pdf` carregou com 1 página e 1539 bytes | `parcial` | Não houve output PDF GenOffice nesta rodada; não foi afirmada edição preservável nem equivalência visual pixel a pixel |
 
 ## Evidências principais
 
 - Criação e leitura das entradas: `logs/create-*.json`, `logs/info-*-input.json` e `logs/read-*-input.json`.
 - Operações de edição/conversão: `logs/apply-docx.json`, `logs/apply-xlsx.json`, `logs/apply-pptx.json` e `logs/convert-pdf-docx.json`.
 - Reabertura pelo GenOffice: `logs/read-docx-output.json`, `logs/read-xlsx-output.json`, `logs/read-pptx-output.json` e `logs/read-pdf-converted-docx.json`.
+- Reabertura pelos adaptadores SiOffice: `logs/sioffice-adapter-reopen-final.txt`.
 - Auditoria PPTX: `logs/audit-pptx-output.json`, com `error: 0` e `warning: 0`.
 - Entrada original preservada: as entradas estão em `fixtures/`; as saídas estão em `outputs/`.
 
 ## Veredito da rodada
 
-**GenOffice fallback: EXECUTADO COM SUCESSO TÉCNICO NO SUBCONJUNTO SINTÉTICO.**
+**GenOffice fallback: EXECUTADO COM SUCESSO TÉCNICO PARCIAL NO SUBCONJUNTO SINTÉTICO.**
 
-**Classificação normativa:** DOCX, XLSX, PPTX e PDF ficam `parcial`. A execução confirma uma rodada externa real no GenOffice e pode substituir a linha de indisponibilidade do ONLYOFFICE como fallback da Opção B, mas não fecha o P0: ainda faltam fixtures licenciadas/persistidas conforme o escopo final, comparação integral de propriedades, reabertura dos outputs no SiOffice, atualização do laudo do Carrasco e veredito formal do Juiz.
+DOCX, XLSX e PDF passaram as verificações específicas de reabertura pelos adaptadores correspondentes. PPTX foi aberto e contou dois slides, mas a integridade do segundo slide falhou no nível exposto pelo DeckCraft: o conteúdo/tabela não foi recuperado. Portanto, DOCX, XLSX, PPTX e PDF permanecem `parcial`; a rodada confirma uma referência externa real para o fallback da Opção B, mas não fecha o P0.
+
+Continuam pendentes fixtures licenciadas/persistidas conforme o escopo final, comparação integral de propriedades, tratamento da perda do segundo slide no caminho DeckCraft, laudo do Carrasco e veredito formal do Juiz.

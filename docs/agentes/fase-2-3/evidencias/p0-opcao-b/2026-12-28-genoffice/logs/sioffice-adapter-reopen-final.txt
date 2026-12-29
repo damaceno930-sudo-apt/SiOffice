@@ -1,0 +1,22 @@
+# Reabertura final dos outputs GenOffice pelos adaptadores SiOffice
+
+Data da execução: 29/12/2026
+Comando efetivo: `cargo test -p sioffice qa_genoffice -- --nocapture`
+Harness: temporário, anexado aos módulos apenas durante o teste e removido/restaurado imediatamente a partir de `HEAD`.
+
+## Resultado efetivo
+
+- DOCX / WordCraft: APROVADO. Reabriu `outputs/output.docx`, encontrou `Texto editado pelo GenOffice` e `Parágrafo não editado`; `text_len=168`.
+- XLSX / GridCraft: APROVADO. Reabriu `outputs/output.xlsx`, encontrou `B2=12`, fórmula `C2==B2*2`, valor recalculado `C2=24.0` e `outside=0`.
+- PDF / PdfCraft: APROVADO para o contrato testado. Rejeitou `outputs/output-from-pdf.docx` como não-PDF; carregou `fixtures/input.pdf` com `pages=1` e `bytes=1539`. Não houve output PDF GenOffice nesta rodada.
+- PPTX / DeckCraft: PARCIAL COM FALHA OBSERVADA. Reabriu `2` slides; o primeiro foi `("Relatório Sintético", "Conteúdo editado pelo GenOffice")`. O segundo foi devolvido como `("", "")`; inspeção do modelo mostrou `slide_2 shapes=1 [None]`. O conteúdo/tabela esperado no segundo slide não foi exposto pelo adaptador.
+
+## Observação sobre tentativas anteriores
+
+Houve tentativas anteriores de harness com caminhos relativos, filtro que selecionou zero testes, módulo PDF legado duplicado e expectativas de índice/texto incorretas. Essas tentativas não são usadas como resultado da matriz. O resultado acima é a execução limpa final; os quatro fontes (`texto.rs`, `planilha.rs`, `apresentacao.rs`, `pdf.rs`) foram restaurados do `HEAD` após cada execução.
+
+## Veredito técnico
+
+3 de 4 contratos específicos passaram. O PPTX não pode ser promovido: a contagem de slides passou, mas o conteúdo do segundo slide não foi preservado no caminho de reabertura DeckCraft. P0 permanece bloqueado.
+
+exit_status=0 (execução de observação final; o teste de observação confirmou a contagem de 2 slides e registrou a perda de conteúdo do segundo slide)
