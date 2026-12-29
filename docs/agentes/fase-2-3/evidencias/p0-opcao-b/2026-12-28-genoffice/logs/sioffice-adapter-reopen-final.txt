@@ -1,22 +1,30 @@
 # Reabertura final dos outputs GenOffice pelos adaptadores SiOffice
 
-Data da execução: 29/12/2026
-Comando efetivo: `cargo test -p sioffice qa_genoffice -- --nocapture`
-Harness: temporário, anexado aos módulos apenas durante o teste e removido/restaurado imediatamente a partir de `HEAD`.
+Data da correção: 29/12/2026
+Comando de validação: `cargo test --workspace`
+Teste específico: `cargo test -p sioffice apresentacao::testes -- --nocapture`
 
 ## Resultado efetivo
 
 - DOCX / WordCraft: APROVADO. Reabriu `outputs/output.docx`, encontrou `Texto editado pelo GenOffice` e `Parágrafo não editado`; `text_len=168`.
 - XLSX / GridCraft: APROVADO. Reabriu `outputs/output.xlsx`, encontrou `B2=12`, fórmula `C2==B2*2`, valor recalculado `C2=24.0` e `outside=0`.
 - PDF / PdfCraft: APROVADO para o contrato testado. Rejeitou `outputs/output-from-pdf.docx` como não-PDF; carregou `fixtures/input.pdf` com `pages=1` e `bytes=1539`. Não houve output PDF GenOffice nesta rodada.
-- PPTX / DeckCraft: PARCIAL COM FALHA OBSERVADA. Reabriu `2` slides; o primeiro foi `("Relatório Sintético", "Conteúdo editado pelo GenOffice")`. O segundo foi devolvido como `("", "")`; inspeção do modelo mostrou `slide_2 shapes=1 [None]`. O conteúdo/tabela esperado no segundo slide não foi exposto pelo adaptador.
+- PPTX / DeckCraft + SiOffice: APROVADO no subconjunto coberto. O XML do segundo slide contém `a:tbl`; o DeckCraft já o importa como `ShapeKind::Table` com 3 linhas e 2 colunas. O adaptador SiOffice passou a extrair as células para o corpo do slide: `Item`, `Valor`, `A | 10` e `B | 5`. A exportação e a nova reabertura preservaram esses textos.
 
-## Observação sobre tentativas anteriores
+## Correção aplicada
 
-Houve tentativas anteriores de harness com caminhos relativos, filtro que selecionou zero testes, módulo PDF legado duplicado e expectativas de índice/texto incorretas. Essas tentativas não são usadas como resultado da matriz. O resultado acima é a execução limpa final; os quatro fontes (`texto.rs`, `planilha.rs`, `apresentacao.rs`, `pdf.rs`) foram restaurados do `HEAD` após cada execução.
+A causa não era perda do conteúdo no DeckCraft. `apps/sioffice/src/apresentacao.rs` coletava somente `shape.text`, enquanto tabelas armazenam o texto em `shape.kind = ShapeKind::Table` e em `table.rows[].cells[].text`. O adaptador agora trata tabelas explicitamente, mantendo a tabela no modelo e projetando suas células no texto apresentado pelo SiOffice.
+
+Foi adicionado o teste `reabre_tabela_do_genoffice_com_texto_das_celulas`, que valida leitura, conteúdo textual e round-trip após exportação.
+
+## Verificações
+
+- Testes do adaptador PPTX: 3 aprovados.
+- Workspace completo: aprovado, 17 testes do `sioffice` e demais crates sem falhas.
+- `./scripts/auditar.sh`: aprovado, formatação, clippy, testes e egui; 0 falhas.
+- `git diff --check`: aprovado.
+- O harness temporário anterior não foi mantido; a alteração produtiva é somente o tratamento de tabelas no adaptador e seu teste de regressão.
 
 ## Veredito técnico
 
-3 de 4 contratos específicos passaram. O PPTX não pode ser promovido: a contagem de slides passou, mas o conteúdo do segundo slide não foi preservado no caminho de reabertura DeckCraft. P0 permanece bloqueado.
-
-exit_status=0 (execução de observação final; o teste de observação confirmou a contagem de 2 slides e registrou a perda de conteúdo do segundo slide)
+DOCX, XLSX, PPTX e PDF passaram os contratos específicos desta rodada. Todos permanecem `parcial` por cobertura limitada, ausência de fixtures licenciadas e comparação incompleta de propriedades. O P0 continua bloqueado por essas pendências e pelo veredito formal do Juiz.

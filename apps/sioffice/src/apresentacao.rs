@@ -3,7 +3,7 @@ use std::fs;
 use std::sync::Arc;
 
 use deckcraft_model::text::TextBody;
-use deckcraft_model::{LayoutType, Presentation, defaults};
+use deckcraft_model::{LayoutType, Presentation, ShapeKind, defaults};
 use eframe::egui;
 use si_i18n::Comando;
 
@@ -76,8 +76,25 @@ fn abrir(bytes: &[u8]) -> Result<(Presentation, Vec<(String, String)>), String> 
             let textos: Vec<String> = slide
                 .shapes
                 .iter()
-                .filter_map(|shape| shape.text.as_ref().map(TextBody::text))
-                .filter(|texto| !texto.is_empty())
+                .flat_map(|shape| match (&shape.kind, &shape.text) {
+                    (ShapeKind::Table(table), _) => {
+                        let linhas = table
+                            .rows
+                            .iter()
+                            .map(|linha| {
+                                linha
+                                    .cells
+                                    .iter()
+                                    .map(|celula| celula.text.text())
+                                    .collect::<Vec<_>>()
+                                    .join(" | ")
+                            })
+                            .collect::<Vec<_>>();
+                        vec![String::new(), linhas.join("\n")]
+                    }
+                    (_, Some(texto)) => vec![TextBody::text(texto)],
+                    (_, None) => Vec::new(),
+                })
                 .collect();
             let mut textos = textos.into_iter();
             let titulo = textos.next().unwrap_or_default();
@@ -171,5 +188,27 @@ mod testes {
             .unwrap()
             .1;
         assert_eq!(reaberto, editado);
+    }
+
+    #[test]
+    fn reabre_tabela_do_genoffice_com_texto_das_celulas() {
+        let caminho = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-28-genoffice/outputs/output.pptx"
+        );
+        let bytes = std::fs::read(caminho).expect("output PPTX GenOffice persistido");
+        let (mut modelo, slides) = super::abrir(&bytes).unwrap();
+        assert_eq!(slides.len(), 2);
+        assert_eq!(slides[0].0, "Relatório Sintético");
+        assert!(slides[0].1.contains("Conteúdo editado pelo GenOffice"));
+        assert!(slides[1].1.contains("Item"));
+        assert!(slides[1].1.contains("Valor"));
+        assert!(slides[1].1.contains("A | 10"));
+        assert!(slides[1].1.contains("B | 5"));
+        super::atualizar_textos(&mut modelo, &slides).unwrap();
+        let (_reexportado, reabertos) =
+            super::abrir(&deckcraft_pptx::export(&modelo).unwrap()).unwrap();
+        assert!(reabertos[1].1.contains("Item"));
+        assert!(reabertos[1].1.contains("B | 5"));
     }
 }
