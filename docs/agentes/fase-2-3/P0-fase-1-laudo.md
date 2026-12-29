@@ -8,7 +8,7 @@
 
 ## Critério do P0
 
-O plano exige, antes da Fase 2, evidência de ida e volta dos formatos principais no Microsoft Office e no LibreOffice, com versões, arquivos usados, operações e eventuais mensagens de reparo, além do veredito formal do Juiz.
+O plano exige, antes da Fase 2, evidência de ida e volta dos formatos principais no LibreOffice e no ONLYOFFICE. Se o ONLYOFFICE permanecer indisponível após tentativa registrada, a Opção B aceita o GenOffice como fallback da segunda referência, sempre com execução real, identidade própria, versões, arquivos usados, operações e eventuais mensagens de reparo, além do veredito formal do Juiz.
 
 ## Evidências executadas nesta rodada
 
@@ -16,9 +16,9 @@ O plano exige, antes da Fase 2, evidência de ida e volta dos formatos principai
 |---|---|---|
 | `./scripts/auditar.sh` | APROVADO | Formatação, clippy, testes do workspace e versão única do egui: 0 falhas |
 | LibreOffice | DISPONÍVEL | `LibreOffice 24.2.7.2 420(Build:2)` |
-| Microsoft Office | NÃO DISPONÍVEL | `winword`, `microsoft365` e `office` ausentes |
+| ONLYOFFICE | NÃO EXECUTADO | Tentativa de instalação ARM64 interrompida por erro de leitura do servidor; resíduos removidos e indisponibilidade registrada |
+| GenOffice | NÃO EXECUTADO | Fallback autorizado pela Opção B, mas nenhuma execução real foi registrada nesta rodada |
 | Fixtures sintéticas DOCX/XLSX/PPTX/PDF | EXECUTADAS TEMPORARIAMENTE | Geradas pelos motores fixados do SiOffice em `/tmp/sioffice-qa`; evidência detalhada em `P0-qa-libreoffice-2026-12-28.md` |
-| Ida e volta no Microsoft Office | NÃO EXECUTADA | Ambiente sem Microsoft Office |
 | Ida e volta no LibreOffice | EXECUTADA PARCIALMENTE | DOCX, XLSX e PPTX passaram por ODF e retornaram a OOXML; PDF foi aberto/exportado; XLSX revelou lacuna de recálculo registrada no relatório |
 | Veredito do Juiz | PENDENTE | Não há sentença formal `Manter`, `Atualizar` ou `Trocar` registrada para a Fase 1 |
 
@@ -35,10 +35,10 @@ O plano exige, antes da Fase 2, evidência de ida e volta dos formatos principai
 
 1. **Aberto:** gerar ou reunir fixtures reais licenciadas para DOCX, XLSX, PPTX e PDF/ODF conforme o escopo efetivo.
 2. **Aberto:** ampliar a rodada do LibreOffice 24.2.7.2 com fixtures persistidas/licenciadas e operações abrir → editar → salvar → reabrir, registrando arquivos, operações e avisos; a rodada sintética inicial já está documentada.
-3. **Aberto conforme escopo atual:** executar o mesmo corpus no Microsoft Office em uma máquina Windows/ambiente autorizado, registrando versão, reparos e resultado. A preferência operacional atual é usar LibreOffice, mas o plano original ainda lista essa evidência.
+3. **Aberto:** executar o mesmo corpus no ONLYOFFICE; se ele permanecer indisponível, executar o GenOffice como fallback real, registrando versão, reparos, limitações e resultado em linhas separadas.
 4. **Aberto:** comparar conteúdo e propriedades cobertas pelo escopo, sem declarar preservação não testada.
 5. **Aberto:** registrar o laudo do Carrasco e a sentença formal do Juiz.
 
 ## Decisão operacional
 
-O P0 **não deve ser marcado como concluído**. A Fase 2 permanece bloqueada pelo plano até que as pendências acima sejam tratadas e o Juiz emita um veredito. A preparação técnica continuou em commits locais, sem push; este laudo é uma observação explícita do que permanece em aberto.
+O P0 **não deve ser marcado como concluído**. A Fase 2 permanece bloqueada pelo plano até que as pendências acima sejam tratadas e o Juiz emita um veredito. O Microsoft Office está fora do escopo desta decisão; a segunda referência ainda precisa ser executada no ONLYOFFICE ou, após a indisponibilidade registrada, no GenOffice fallback. A preparação técnica continuou em commits locais, sem push; este laudo é uma observação explícita do que permanece em aberto.

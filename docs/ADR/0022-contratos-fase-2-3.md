@@ -80,7 +80,7 @@ A matriz é normativa para o estado de planejamento. `Parcial` significa que som
 | SiPDF `.pdf` externo | Parcial | Não suportado | Parcial, criação simples separada | Não comprovado | Validação, renderização e navegação são a fatia atual. Exigir fixtures multipágina e, para escrita, round-trip que preserve conteúdo fora do escopo. |
 | `.doc`, `.xls`, `.ppt` | Não suportado | Não suportado | Não suportado | Não suportado | Rejeitar conforme ADR-0021, com mensagem localizada e sem saída. |
 
-A matriz deve ser versionada junto com a implementação e detalhada por operação (`abrir`, `renderizar` quando aplicável, `editar`, `salvar`, `exportar`, `preservar` e `limitação`). Uma linha só pode mudar para `suportado` após fixture com origem/licença, teste de round-trip e validação externa exigida pelo portão. O teste do mesmo motor não substitui Microsoft Office ou LibreOffice quando o portão exigir esses aplicativos.
+A matriz deve ser versionada junto com a implementação e detalhada por operação (`abrir`, `renderizar` quando aplicável, `editar`, `salvar`, `exportar`, `preservar` e `limitação`). Uma linha só pode mudar para `suportado` após fixture com origem/licença, teste de round-trip e validação externa exigida pelo portão. O teste do mesmo motor não substitui LibreOffice ou ONLYOFFICE quando o portão exigir validação em aplicativo externo.
 
 ### 4. Erros e resultados
 
@@ -115,7 +115,7 @@ Mensagens para pessoas são resolvidas por `si-i18n`; os códigos são úteis pa
 5. Falha de gravação mantém o original intacto. Qualquer arquivo parcial deve ser removido ou marcado como inválido antes de retornar erro.
 6. PDF é tratado como documento estruturado; renderizar pixels ou gerar PDF textual novo não autoriza editar o PDF aberto. Assinatura, formulários, edição de texto, formas e imagens exigem contratos próprios.
 7. O round-trip mínimo é abrir → editar uma operação coberta → salvar/cópia → reabrir → comparar o modelo normalizado. A comparação deve incluir texto/valores, ordem e propriedades declaradas; conteúdo não editado deve permanecer conforme os invariantes anunciados.
-8. Compatibilidade com Office/LibreOffice, quando exigida pelo portão, deve registrar aplicativo, versão, arquivo, operação e reparos. `cargo test` e reabertura no mesmo motor não substituem essa evidência.
+8. Compatibilidade com LibreOffice/ONLYOFFICE, quando exigida pelo portão, deve registrar aplicativo, versão, arquivo, operação e reparos. `cargo test` e reabertura no mesmo motor não substituem essa evidência.
 
 ### 6. Fronteira UI, serviços e motores
 
@@ -128,6 +128,13 @@ Mensagens para pessoas são resolvidas por `si-i18n`; os códigos são úteis pa
 
 Uma ação segue o fluxo `entrada (UI/CLI/MCP) → ID estável → despacho comum → serviço/adaptador → resultado ou erro semântico → apresentação localizada`. Não é permitido o fluxo `botão → motor`.
 
+### 7. Aplicativos externos de referência (Opção B)
+
+1. A referência externa para os contratos das Fases 2 e 3 é composta por **LibreOffice** e **ONLYOFFICE**, usados como aplicativos de validação de abertura, edição, salvamento, exportação e reparos quando o portão da capacidade exigir evidência externa. Se o ONLYOFFICE permanecer indisponível após tentativa registrada, **GenOffice** pode cumprir a segunda referência como fallback, sempre identificado pelo próprio nome e versão. A execução deve registrar aplicativo, versão, arquivo, operação, resultado e eventuais reparos.
+2. **Microsoft Office fica fora do escopo desta decisão**, por indisponibilidade no ambiente de validação. Nenhuma capacidade pode ser declarada como validada por Microsoft Office, nem a ausência dessa validação pode ser ocultada.
+3. **GenOffice** pode ser usado como fallback efetivo da segunda referência externa se o ONLYOFFICE permanecer indisponível. Seu uso não autoriza chamá-lo de ONLYOFFICE, copiar código AGPL, introduzir dependência não auditada ou substituir a auditoria de licença, a fixture, o round-trip e as demais evidências exigidas pelo contrato.
+4. A disponibilidade de um aplicativo externo não altera a matriz de capacidades, não transforma uma fatia `parcial` em `suportado` e não habilita controles. Cada operação continua condicionada à preservação comprovada, às limitações comunicadas e aos testes efetivamente executados.
+
 ## Consequências
 
 - A Fase 2 pode construir controles e acessibilidade sem acoplar a UI a uma capacidade inexistente, mas terá de exibir estados desabilitados/parciais honestos.
@@ -138,11 +145,11 @@ Uma ação segue o fluxo `entrada (UI/CLI/MCP) → ID estável → despacho comu
 
 ## Não decidido neste ADR
 
-Este ADR não escolhe nomes de crates, não adiciona dependências, não define a representação interna de DOCX/XLSX/PPTX/PDF, não aprova ODF/modelos/anotações, não define autosave, não confirma API upstream e não fecha a Fase 1, 2 ou 3. Essas decisões exigem evidência dos commits efetivos, auditoria de licença e testes próprios.
+Este ADR não escolhe nomes de crates, não adiciona dependências, não define a representação interna de DOCX/XLSX/PPTX/PDF, não aprova ODF/modelos/anotações, não define autosave, não confirma API upstream e não fecha a Fase 1, 2 ou 3. A Opção B também não é aprovação de recurso ou de dependência: exige evidência dos commits efetivos, auditoria de licença e testes próprios; GenOffice é aceito apenas como aplicativo externo de fallback, condicionado à indisponibilidade persistente do ONLYOFFICE e sempre com sua própria identidade e limitações.
 
 ## Aceite e testes futuros
 
-Antes de implementar cada contrato, devem existir testes de comando sem UI, extensão incompatível, destino existente, erro sem pânico e entrada hostil. Para cada capacidade promovida a `suportado`, deve existir fixture com origem/licença, round-trip e, quando aplicável, abertura no Microsoft Office e no LibreOffice. A execução real deve ser registrada; este ADR não declara nenhum desses testes como executado.
+Antes de implementar cada contrato, devem existir testes de comando sem UI, extensão incompatível, destino existente, erro sem pânico e entrada hostil. Para cada capacidade promovida a `suportado`, deve existir fixture com origem/licença, round-trip e, quando aplicável, abertura no LibreOffice e no ONLYOFFICE; se o ONLYOFFICE estiver indisponível, GenOffice poderá cumprir a segunda referência como fallback documentado, sem copiar código AGPL ou adicionar dependência não auditada. A execução real deve ser registrada; este ADR não declara nenhum desses testes como executado.
 
 ## Referências
 
