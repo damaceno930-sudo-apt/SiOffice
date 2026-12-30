@@ -1,0 +1,50 @@
+name: build-rpm-amd64
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'apps/**'
+      - 'crates/**'
+      - 'scripts/gerar-rpm.sh'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'LICENSE'
+      - 'NOTICE'
+      - '.github/workflows/build-rpm-amd64.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.95
+      - name: Instalar dependências de build
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            pkg-config libx11-dev libwayland-dev libxkbcommon-dev \
+            libegl1-mesa-dev libgl1-mesa-dev rpm
+      - name: Validar workspace
+        run: ./scripts/auditar.sh
+      - name: Gerar pacote RPM AMD64
+        run: ./scripts/gerar-rpm.sh
+      - name: Verificar pacote
+        run: |
+          rpm -qpi dist/rpm/sioffice-0.1.0-1.x86_64.rpm
+          rpm -qpl dist/rpm/sioffice-0.1.0-1.x86_64.rpm
+          test "$(rpm -qp --qf '%{ARCH}' dist/rpm/sioffice-0.1.0-1.x86_64.rpm)" = x86_64
+          (cd dist/rpm && sha256sum -c SHA256SUMS)
+      - name: Publicar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: sioffice-rpm-amd64
+          path: |
+            dist/rpm/sioffice-0.1.0-1.x86_64.rpm
+            dist/rpm/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
