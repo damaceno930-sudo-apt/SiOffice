@@ -1,6 +1,8 @@
 # ADR-0022: Contratos das Fases 2 e 3
 
-**Status:** proposto (28/12/2026)
+**Status:** aceito para implementação (30/12/2026)
+
+Esta aceitação aprova os contratos como fronteira de implementação para as Fases 2 e 3. Não promove capacidades, não fecha o P0 da Fase 1 e não substitui laudo do Carrasco ou veredito formal do Juiz.
 
 ## Contexto
 
