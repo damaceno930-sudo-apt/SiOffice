@@ -1,0 +1,51 @@
+name: build-deb-amd64
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'apps/**'
+      - 'crates/**'
+      - 'scripts/gerar-deb.sh'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'LICENSE'
+      - 'NOTICE'
+      - '.github/workflows/build-deb-amd64.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.95
+      - name: Instalar dependências de build
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            pkg-config libx11-dev libwayland-dev libxkbcommon-dev \
+            libegl1-mesa-dev libgl1-mesa-dev
+      - name: Validar workspace
+        run: ./scripts/auditar.sh
+      - name: Gerar pacote DEB AMD64
+        run: ./scripts/gerar-deb.sh
+      - name: Verificar pacote
+        run: |
+          dpkg-deb --info dist/deb/sioffice-0.1.0-amd64.deb
+          dpkg-deb --contents dist/deb/sioffice-0.1.0-amd64.deb
+          test "$(dpkg-deb -f dist/deb/sioffice-0.1.0-amd64.deb Architecture)" = amd64
+          test "$(dpkg-deb -f dist/deb/sioffice-0.1.0-amd64.deb Package)" = sioffice
+          (cd dist/deb && sha256sum -c SHA256SUMS)
+      - name: Publicar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: sioffice-deb-amd64
+          path: |
+            dist/deb/sioffice-0.1.0-amd64.deb
+            dist/deb/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
