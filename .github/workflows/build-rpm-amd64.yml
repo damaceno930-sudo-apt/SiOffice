@@ -2,16 +2,6 @@ name: build-rpm-amd64
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'apps/**'
-      - 'crates/**'
-      - 'scripts/gerar-rpm.sh'
-      - 'Cargo.toml'
-      - 'Cargo.lock'
-      - 'LICENSE'
-      - 'NOTICE'
-      - '.github/workflows/build-rpm-amd64.yml'
 
 jobs:
   build:
