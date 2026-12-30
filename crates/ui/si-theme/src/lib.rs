@@ -78,6 +78,42 @@ pub mod paleta {
     pub const SUCESSO: Cor = Cor::rgb(4, 120, 87); // #047857
 }
 
+/// Escala de dimensões do chrome da aplicação. Conteúdo de documentos não usa
+/// estes valores para preservar sua própria geometria.
+pub mod dimensoes {
+    pub const ESPACO_1: f32 = 4.0;
+    pub const ESPACO_2: f32 = 8.0;
+    pub const ESPACO_3: f32 = 12.0;
+    pub const ESPACO_4: f32 = 16.0;
+    pub const ESPACO_5: f32 = 24.0;
+    pub const RAIO_CONTROLE: f32 = 4.0;
+    pub const RAIO_PAINEL: f32 = 8.0;
+    pub const ALTURA_BARRA_TITULO: f32 = 32.0;
+    pub const ALTURA_RIBBON: f32 = 40.0;
+    pub const LARGURA_FOCO: f32 = 2.0;
+}
+
+/// Escala tipográfica do chrome. A fonte efetiva é escolhida pelo compositor;
+/// o tema fornece apenas papéis e tamanhos sem depender de `egui`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Tipografia {
+    pub corpo: u16,
+    pub rotulo: u16,
+    pub pequeno: u16,
+    pub titulo: u16,
+    pub titulo_grande: u16,
+}
+
+impl Tipografia {
+    pub const PADRAO: Self = Self {
+        corpo: 14,
+        rotulo: 13,
+        pequeno: 12,
+        titulo: 20,
+        titulo_grande: 28,
+    };
+}
+
 /// Razão de contraste entre duas cores (de 1,0 a 21,0).
 pub fn contraste(a: Cor, b: Cor) -> f64 {
     let (la, lb) = (a.luminancia(), b.luminancia());
@@ -183,6 +219,7 @@ pub struct Tema {
     pub miniaturas: Cor,
     pub canvas: Cor,
     pub inspetor: Cor,
+    pub tipografia: Tipografia,
 }
 
 impl Tema {
@@ -211,6 +248,7 @@ impl Tema {
                 miniaturas: paleta::NEUTRO_INTERFACE,
                 canvas: paleta::BRANCO,
                 inspetor: paleta::BRANCO,
+                tipografia: Tipografia::PADRAO,
             },
             Modo::Escuro => Self {
                 fundo: paleta::FUNDO_ESCURO,
@@ -234,6 +272,7 @@ impl Tema {
                 miniaturas: paleta::FUNDO_ESCURO,
                 canvas: paleta::GRAFITE_TECNICO,
                 inspetor: paleta::SUPERFICIE_ESCURA,
+                tipografia: Tipografia::PADRAO,
             },
         }
     }
@@ -330,6 +369,32 @@ mod testes {
                 "{modo:?} sucesso"
             );
             assert!(contraste(t.foco, t.superficie) >= 3.0, "{modo:?} foco");
+        }
+    }
+
+    #[test]
+    fn escala_de_dimensoes_e_tipografia_e_estavel() {
+        assert_eq!(dimensoes::ESPACO_2 * 2.0, dimensoes::ESPACO_4);
+        let raios_e_foco = [
+            dimensoes::RAIO_CONTROLE,
+            dimensoes::RAIO_PAINEL,
+            dimensoes::LARGURA_FOCO,
+        ];
+        assert!(raios_e_foco.iter().all(|valor| *valor >= 2.0));
+
+        let t = Tipografia::PADRAO;
+        assert!(t.pequeno < t.rotulo);
+        assert!(t.rotulo < t.corpo);
+        assert!(t.corpo < t.titulo);
+        assert!(t.titulo < t.titulo_grande);
+    }
+
+    #[test]
+    fn todo_tema_expoe_tipografia_compartilhada() {
+        for modulo in Modulo::TODOS {
+            for modo in [Modo::Claro, Modo::Escuro] {
+                assert_eq!(Tema::para(modulo, modo).tipografia, Tipografia::PADRAO);
+            }
         }
     }
 
