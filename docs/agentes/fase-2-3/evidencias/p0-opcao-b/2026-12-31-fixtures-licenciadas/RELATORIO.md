@@ -24,12 +24,14 @@ Foram importadas quatro fixtures reais do repositório oficial Apache POI: `Samp
 
 As comparações não inferem preservação: procuram os marcadores introduzidos pela operação real e validam que permanecem nas saídas. Resultado: `1` ocorrência do marcador na saída editada e `1` ocorrência na saída round-trip para DOCX, XLSX e PPTX. O PDF exportado foi carregado por PdfCraft e `pdfinfo` confirmou 1 página, PDF 1.7, não criptografado, sem JavaScript e sem suspeitas.
 
+A comparação abrangente de conteúdo e propriedades está em `COMPARACOES-ABRANGENTES.md`, com dados estruturados em `comparacoes.json`. Ela cobre membros ZIP, hashes por parte, XML normalizado, texto semântico, propriedades core/app, relações, mídia, estilos, temas, dimensões, fórmulas, notas e métricas de estrutura nos formatos OOXML; para PDF, cobre propriedades do `pdfinfo`, texto extraído, fontes e páginas. As diferenças observadas foram registradas, incluindo a remoção/adição de partes internas pelo LibreOffice e alterações esperadas de metadados.
+
 A reabertura pelos quatro adaptadores reais passou em harness temporário, removido após a execução e com os fontes restaurados: WordCraft/DOCX, GridCraft/XLSX, DeckCraft/PPTX e PdfCraft/PDF — **4 passed; 0 failed**. O log está em `logs/sioffice-adapter-reopen.log`.
 
 ## Veredito operacional da rodada
 
 **Aprovada operacionalmente para abrir, editar/salvar quando aplicável, exportar, executar round-trip LibreOffice e reabrir pelos quatro adaptadores nas quatro fixtures licenciadas selecionadas.**
 
-Este é um veredito da rodada, não o fechamento do Portão P0. Ainda não foram comparados de forma abrangente todos os elementos ricos (propriedades, estilos, relações, temas, imagens, notas, metadados, dimensões e fórmulas) nem foi executada a segunda referência externa sobre estas mesmas fixtures. Também continua pendente o laudo formal do Carrasco e o veredito formal do Juiz. A ressalva de terceiros incorporados aos arquivos de teste permanece documentada em `PROVENIENCIA.md`.
+Este é um veredito da rodada, não o fechamento do Portão P0. A comparação abrangente foi executada dentro dos elementos efetivamente presentes e extraíveis, mas não substitui inspeção visual pixel a pixel nem a segunda referência externa sobre estas mesmas fixtures. Também continua pendente o laudo formal do Carrasco e o veredito formal do Juiz. A ressalva de terceiros incorporados aos arquivos de teste permanece documentada em `PROVENIENCIA.md`.
 
 Nenhum instalador foi gerado.

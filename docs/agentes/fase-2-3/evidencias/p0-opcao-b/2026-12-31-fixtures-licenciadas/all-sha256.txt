@@ -1,9 +1,12 @@
+f38a9a16253de63211f74a03d8ed1ff32c3abe2e729d28dd1633b6445632d467  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/COMPARACOES-ABRANGENTES.md
 af932687b494108853f299e811f9991d47aebf70e067b9821ae44129226c292c  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/ENVIRONMENT.txt
 170f0f15fea234dcd2e5755a3abf9da97910478722ae58885db367fa859ee46b  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/LICENSE-APACHE-2.0.txt
 a89ff8b670bcacd3e98ebee64979e0569181c7942e9ad795f4222b25e5637a61  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/NOTICE-APACHE-POI.txt
 ea0d53159158e3f157dfdb604f5fb68c2275411fdf2ba4ff4fd7ff3f9560fb9c  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/PROVENIENCIA.md
-dad56145c92064232855132d4892592cdd6543566d8abfbb730ea9ab08758bc2  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/RELATORIO.md
+b37c1565c836923f1e5e5231bad01e9a9ef58b0f35cdbe774bd86307d77194ae  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/RELATORIO.md
 6b932b339c970b080de11115f35f592a4632899e35e192dd85c640aa5d218555  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/SHA256SUMS
+dc6c5055cbce14b35fd952ce25807033e401f7d4e25ebe83588e8e12fd081e22  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/comparacoes.json
+0bd29015e4a43a5dcd36b1ddf21ed011e17e3d3cb72fdf6eb21fd8ce2cdff318  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/comparacoes.sha256
 d2afe22a729bbe6a4f00f678ffdebdee4bc7ca08cac474b258913e67f93f990c  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/file-list.txt
 ea2c517bd7be4628887eb97f630334b93b894f4522d2c0adae263e602d76df92  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/inputs/fixture-apache-poi.docx
 263bea348ce44185f191b32efee29be44ef7ef7cc45ed32b9ae6753b1103d7d0  docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-fixtures-licenciadas/inputs/fixture-apache-poi.pdf
