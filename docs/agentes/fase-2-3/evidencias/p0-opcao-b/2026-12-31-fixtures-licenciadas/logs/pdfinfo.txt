@@ -1,0 +1,17 @@
+Creator:         Draw
+Producer:        LibreOffice 24.2
+CreationDate:    Thu Dec 31 10:46:05 2026 UTC
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       594.992 x 841.975 pts (A4)
+Page rot:        0
+File size:       10576 bytes
+Optimized:       no
+PDF version:     1.7

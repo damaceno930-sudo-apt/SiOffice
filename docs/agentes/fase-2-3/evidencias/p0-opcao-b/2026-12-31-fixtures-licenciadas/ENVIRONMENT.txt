@@ -1,0 +1,8 @@
+data=31/12/2026
+repo=/home/ubuntu/SiOffice
+branch=fase-1
+head=58b8957c4d1ecb54e0f1ca0b0cb2a5d827373f12
+platform=Linux 6.18.38+ aarch64
+libreoffice=LibreOffice 24.2.7.2 420(Build:2)
+source=Apache POI commit 66a1e95e8f467db58ff934bae0223f661e66ad0d
+adapter_reopen=4 passed; 0 failed (temporary tests restored)
