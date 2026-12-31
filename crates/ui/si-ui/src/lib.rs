@@ -4,7 +4,7 @@
 //! persistência, tradução e despacho efetivo de comandos pertencem às camadas
 //! que compõem a aplicação.
 
-use egui::{Color32, Context, Ui, Visuals};
+use egui::{Color32, Context, FontId, Stroke, TextStyle, Ui, Visuals};
 use si_theme::{Cor, Modo, Modulo, Tema};
 
 fn converter(cor: Cor) -> Color32 {
@@ -28,12 +28,93 @@ pub fn visuais(modulo: Modulo, modo: Modo) -> Visuals {
     v.override_text_color = Some(converter(tema.texto));
     v.hyperlink_color = converter(tema.destaque);
     v.selection.bg_fill = converter(tema.destaque);
+    v.selection.stroke = Stroke::new(1.0, converter(tema.texto_sobre_destaque));
+    v.window_stroke = Stroke::new(1.0, converter(tema.borda));
+    v.faint_bg_color = converter(tema.separador);
+    v.extreme_bg_color = converter(tema.painel);
+    v.text_edit_bg_color = Some(converter(tema.superficie));
+    v.warn_fg_color = converter(tema.aviso);
+    v.error_fg_color = converter(tema.erro);
+    v.disabled_alpha = 0.55;
+
+    let raio = egui::CornerRadius::same(tema_raio_controle(&tema));
+    let borda = Stroke::new(1.0, converter(tema.borda));
+    let foco = Stroke::new(si_theme::dimensoes::LARGURA_FOCO, converter(tema.foco));
+    let texto = Stroke::new(1.0, converter(tema.texto));
+    let hover = converter(tema.superficie_hover);
+    let pressionado = converter(tema.superficie_pressionada);
+
+    for estado in [
+        &mut v.widgets.inactive,
+        &mut v.widgets.hovered,
+        &mut v.widgets.active,
+        &mut v.widgets.open,
+    ] {
+        estado.corner_radius = raio;
+        estado.bg_stroke = borda;
+        estado.fg_stroke = texto;
+    }
+    v.widgets.inactive.bg_fill = converter(tema.superficie);
+    v.widgets.inactive.weak_bg_fill = Color32::TRANSPARENT;
+    v.widgets.hovered.bg_fill = hover;
+    v.widgets.hovered.weak_bg_fill = hover;
+    v.widgets.active.bg_stroke = foco;
+    v.widgets.active.bg_fill = pressionado;
+    v.widgets.active.weak_bg_fill = pressionado;
+    v.widgets.open.bg_fill = pressionado;
+    v.widgets.open.weak_bg_fill = pressionado;
+    v.widgets.noninteractive.bg_fill = converter(tema.superficie);
+    v.widgets.noninteractive.bg_stroke = borda;
+    v.widgets.noninteractive.fg_stroke = texto;
     v
+}
+
+fn tema_raio_controle(_tema: &Tema) -> u8 {
+    si_theme::dimensoes::RAIO_CONTROLE as u8
+}
+
+/// Monta o estilo completo do egui a partir dos tokens semânticos do tema.
+///
+/// O estilo governa somente o chrome e os controles do SiOffice. A área de
+/// conteúdo dos motores continua sendo desenhada pelos adaptadores próprios.
+pub fn estilo(modulo: Modulo, modo: Modo) -> egui::Style {
+    let tema = Tema::para(modulo, modo);
+    let mut estilo = egui::Style {
+        visuals: visuais(modulo, modo),
+        ..Default::default()
+    };
+    estilo.spacing.item_spacing =
+        egui::vec2(si_theme::dimensoes::ESPACO_2, si_theme::dimensoes::ESPACO_2);
+    estilo.spacing.window_margin = egui::Margin::same(si_theme::dimensoes::ESPACO_3 as i8);
+    estilo.spacing.button_padding =
+        egui::vec2(si_theme::dimensoes::ESPACO_2, si_theme::dimensoes::ESPACO_1);
+    estilo.spacing.interact_size = egui::vec2(
+        si_theme::dimensoes::ALTURA_RIBBON,
+        si_theme::dimensoes::ALTURA_RIBBON,
+    );
+    estilo.text_styles.insert(
+        TextStyle::Small,
+        FontId::proportional(tema.tipografia.pequeno as f32),
+    );
+    estilo.text_styles.insert(
+        TextStyle::Body,
+        FontId::proportional(tema.tipografia.corpo as f32),
+    );
+    estilo.text_styles.insert(
+        TextStyle::Button,
+        FontId::proportional(tema.tipografia.rotulo as f32),
+    );
+    estilo.text_styles.insert(
+        TextStyle::Heading,
+        FontId::proportional(tema.tipografia.titulo as f32),
+    );
+    estilo
 }
 
 /// Aplica o tema do módulo ao contexto do egui.
 pub fn aplicar_tema(ctx: &Context, modulo: Modulo, modo: Modo) {
-    ctx.set_visuals(visuais(modulo, modo));
+    let tema_egui = egui::Theme::from_dark_mode(matches!(modo, Modo::Escuro));
+    ctx.set_style_of(tema_egui, estilo(modulo, modo));
 }
 
 /// Identificador estável compartilhado por ribbon, menu, atalho e automação.
@@ -172,6 +253,46 @@ mod testes {
     fn pdf_escuro_usa_grafite() {
         let v = visuais(Modulo::Pdf, Modo::Escuro);
         assert_eq!(v.panel_fill, Color32::from_rgb(30, 36, 43));
+    }
+
+    #[test]
+    fn estilo_aplica_escala_e_estados_do_tema() {
+        let s = estilo(Modulo::Texto, Modo::Claro);
+        assert_eq!(s.spacing.item_spacing, egui::vec2(8.0, 8.0));
+        assert_eq!(s.spacing.button_padding, egui::vec2(8.0, 4.0));
+        assert_eq!(s.spacing.interact_size, egui::vec2(40.0, 40.0));
+        assert_eq!(s.text_styles[&TextStyle::Body].size, 14.0);
+        assert_eq!(s.text_styles[&TextStyle::Button].size, 13.0);
+        assert_eq!(
+            s.visuals.widgets.hovered.bg_fill,
+            Color32::from_rgb(226, 232, 240)
+        );
+        assert_eq!(
+            s.visuals.widgets.active.bg_fill,
+            Color32::from_rgb(203, 213, 225)
+        );
+        assert_eq!(
+            s.visuals.widgets.active.bg_stroke.color,
+            Color32::from_rgb(30, 64, 175)
+        );
+        assert_eq!(s.visuals.widgets.active.bg_stroke.width, 2.0);
+        assert_eq!(s.visuals.window_stroke.width, 1.0);
+    }
+
+    #[test]
+    fn estilo_escuro_preserva_estado_de_foco_e_painel() {
+        let s = estilo(Modulo::Pdf, Modo::Escuro);
+        assert_eq!(s.visuals.panel_fill, Color32::from_rgb(30, 36, 43));
+        assert_eq!(s.visuals.faint_bg_color, Color32::from_rgb(33, 38, 45));
+        assert_eq!(
+            s.visuals.widgets.hovered.bg_fill,
+            Color32::from_rgb(38, 45, 54)
+        );
+        assert_eq!(
+            s.visuals.widgets.active.bg_fill,
+            Color32::from_rgb(48, 56, 64)
+        );
+        assert_eq!(s.visuals.disabled_alpha, 0.55);
     }
 
     #[test]
