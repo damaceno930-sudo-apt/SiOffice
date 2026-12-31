@@ -1,0 +1,18 @@
+warning: patch `hayro-cmap v0.1.0 (https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613b)` was not used in the crate graph
+warning: patch `hayro-postscript v0.1.0 (https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613b)` was not used in the crate graph
+warning: patch `kurbo v0.13.1 (https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613b)` was not used in the crate graph
+warning: patch `linesweeper v0.5.0 (https://github.com/storytold/craft-libs?rev=7c33613bb36839aa0d4a471174e29d14babd4b26#7c33613b)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling sioffice v0.1.0 (/home/ubuntu/SiOffice/apps/sioffice)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.32s
+     Running unittests src/main.rs (target/debug/deps/sioffice-7b33fb80487c69a4)
+
+running 1 test
+[("Relatório Sintético | LO-P0", "Conteúdo original para round-trip"), ("", "Item | Valor\nA | 10\nB | 5")]
+test apresentacao::p0_diag::dump_lo ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.02s
+

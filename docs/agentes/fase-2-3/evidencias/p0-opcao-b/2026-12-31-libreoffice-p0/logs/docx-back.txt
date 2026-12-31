@@ -1,0 +1,4 @@
+
+=== odt -> docx ===
+Warning: failed to launch javaldx - java may not function correctly
+convert /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/docx/intermediate/input.odt as a Writer document -> /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/docx/back/input.docx using filter : MS Word 2007 XML

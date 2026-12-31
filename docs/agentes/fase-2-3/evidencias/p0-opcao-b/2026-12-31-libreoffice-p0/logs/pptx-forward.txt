@@ -1,0 +1,4 @@
+
+=== pptx -> odp ===
+Warning: failed to launch javaldx - java may not function correctly
+convert /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/inputs/input.pptx as a Impress document -> /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/pptx/intermediate/input.odp using filter : impress8

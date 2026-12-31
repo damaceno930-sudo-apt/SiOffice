@@ -1,0 +1,29 @@
+
+=== PDF inspection and LibreOffice export attempt ===
+Title:           Relatório Sintético SiOffice
+Subject:         unspecified
+Keywords:        
+Author:          anonymous
+Creator:         anonymous
+Producer:        ReportLab PDF Library - (opensource)
+CreationDate:    Tue Dec 29 01:19:33 2026 UTC
+ModDate:         Tue Dec 29 01:19:33 2026 UTC
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       1539 bytes
+Optimized:       no
+PDF version:     1.3
+
+--- libreoffice pdf -> pdf attempt ---
+Warning: failed to launch javaldx - java may not function correctly
+convert /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/inputs/input.pdf as a Draw document -> /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/pdf/input.pdf using filter : draw_pdf_Export
+libreoffice_pdf_export_status=0

@@ -1,0 +1,4 @@
+
+=== ods -> xlsx ===
+Warning: failed to launch javaldx - java may not function correctly
+convert /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/xlsx/intermediate/input.ods as a Calc document -> /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/xlsx/back/input.xlsx using filter : Calc Office Open XML

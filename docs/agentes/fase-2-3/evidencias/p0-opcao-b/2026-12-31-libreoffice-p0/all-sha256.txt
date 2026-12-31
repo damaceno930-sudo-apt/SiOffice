@@ -1,0 +1,15 @@
+0ec8c20d3df744269f9830d68cdb4d0148f1a75328ab5d9b3cf2ab902a956fe0  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/docx/intermediate/input.odt
+36795b50dea443ca0b37e8561a8faf3280c13cb32c0e195721e027cee4dcf675  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/xlsx/back/input.xlsx
+3a28e98339ae0c42a8fbba7de98dda472f7206859fb7d7ca78977aceee2c313b  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/pdf/input.txt
+436f261b2e2b1276e110eb879e7a44e68615636aba38c2d957e161bb4890cda6  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/inputs/input.docx
+4d2d86951edb41cb1943f22f45d86d538688ecd613522695ef1f901f0fa25cc0  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/pptx/intermediate/input.odp
+57fce1b7195b0d72ee850eb065cda87718275a3ae28ed4a7ee26830852209306  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/inputs/input.pptx
+5f30b18ae68f907a8f225f6cdbd3f8b78c2d3e9beb0e3731bfbc3575449bc606  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/inputs/input.pdf
+82193fd5a6da96303f19da1427721655821a60c8fc15142b4777b91c99bc9a31  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/docx/back/input.docx
+91b37388e27f67bd7046b35a96d21e3ed5e617da594fab4aa9247801e64b1717  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/xlsx/intermediate/input.ods
+da66f3192736aecec975ca17518340317fc6ccdb8c1f0cb9b900576d96e42086  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/inputs/input.xlsx
+f1edf1b465dccf45462d38695db75a908c5198422005619c5b6994065d81bdc3  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/pptx/back/input.pptx
+57d7e2fe7c925b7464b3407520a53aad0e9a488a212262ab4c44a9d4d083c68d  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/edited/edited.xlsx
+6fb8c85efce7773f1bf3ba451abd99c75949f7f57e8da0f71fd4e48c50869caa  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/edited/edited.pptx
+a1b7e655cf963bde338440aff02e9210824c1506c640875d60bfb66f7a0f9559  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/edited/edited.docx
+b024a97a93ee43b9d85dfc3ca9dfbdabaacfd4a3fc0a80ef4b4fb99c27b49a97  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-libreoffice-p0/outputs/edited/edited.pdf
