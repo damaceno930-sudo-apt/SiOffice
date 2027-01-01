@@ -1,0 +1,6 @@
+applied 1 of 1 ops to genoffice-edited.pptx
+  output: /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/outputs/genoffice-edited.pptx
+  applied: true
+  ops: 1
+  records: [{"op":"findReplace"}]
+  batch: 1 of 1 ops applied, 0 failed, 0 skipped

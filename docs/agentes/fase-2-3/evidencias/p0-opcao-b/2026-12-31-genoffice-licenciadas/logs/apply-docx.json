@@ -1,0 +1,5 @@
+applied 1 of 1 ops to genoffice-edited.docx
+  output: /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/outputs/genoffice-edited.docx
+  results: [{"index":0,"op":"replace_blocks","output":"Replaced blocks 1-1 with 1 block(s); the new blocks kept the replaced blocks' formatting. Block indexes have changed; use get_document_context if needed."}]
+  blocks: 7
+  batch: 1 of 1 ops applied, 0 failed, 0 skipped

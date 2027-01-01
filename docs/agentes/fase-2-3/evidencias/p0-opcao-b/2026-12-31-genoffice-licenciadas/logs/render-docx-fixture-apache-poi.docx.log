@@ -1,0 +1,3 @@
+starting GenOffice for pdf export
+genoffice: [30mUnable to find Electron app at /tmp/genoffice-src/apps/shell Cannot find module '/tmp/genoffice-src/apps/shell/out/main/index.js'. Please verify that the package.json has a valid "main" entry [0m
+  {"app":"/tmp/genoffice-src/node_modules/electron/dist/electron","exit_code":1}

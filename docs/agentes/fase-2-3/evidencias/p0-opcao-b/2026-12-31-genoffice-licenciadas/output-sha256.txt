@@ -1,0 +1,3 @@
+77959736f4b1e83ef19f65279a7dfe62b5d3b67835a43afa9a93aa409025b948  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/outputs/genoffice-edited.docx
+2cea4177bbac6dc3cf51c6671012d820ec7cedb5e0d26fe8d99f35cb44d8757f  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/outputs/genoffice-edited.pptx
+f787516fa35341d1b250a4206ce58242321a4f6dbdeee16e89cbb480e90fc7c0  /home/ubuntu/SiOffice/docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/outputs/genoffice-edited.xlsx

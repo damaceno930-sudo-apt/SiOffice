@@ -1,0 +1,9 @@
+data=01/01/2027
+repo=/home/ubuntu/SiOffice
+branch=fase-1
+libreoffice=LibreOffice 24.2.7.2 420(Build:2)
+genoffice=0.10.0
+genoffice_commit=77a0e5fa8fdc05dc1ef3b29012a2d8caabbfb29d
+node=v22.23.4
+architecture=aarch64
+xlsx_sidecar=/tmp/genoffice-src/apps/sheets/native/xlsx-engine/target/release/xlsx-sidecar

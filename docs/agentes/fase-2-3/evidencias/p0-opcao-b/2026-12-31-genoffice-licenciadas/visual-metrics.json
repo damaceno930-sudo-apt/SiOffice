@@ -1,0 +1,172 @@
+{
+  "pairs": [
+    {
+      "format": "docx",
+      "source_pages": 2,
+      "target_pages": 2,
+      "page_results": [
+        {
+          "page": 1,
+          "source": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/docx/fixture-apache-poi.docx/fixture-apache-poi/page-1.png",
+          "target": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/docx/genoffice-edited.docx/genoffice-edited/page-1.png",
+          "source_size": [
+            1684,
+            1191
+          ],
+          "target_size": [
+            1684,
+            1191
+          ],
+          "same_dimensions": true,
+          "compared_pixels": 2005644,
+          "changed_pixels": 3139,
+          "changed_ratio": 0.001565,
+          "strong_changed_ratio": 0.001332,
+          "mae": 0.2361,
+          "max_channel_delta": 255
+        },
+        {
+          "page": 2,
+          "source": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/docx/fixture-apache-poi.docx/fixture-apache-poi/page-2.png",
+          "target": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/docx/genoffice-edited.docx/genoffice-edited/page-2.png",
+          "source_size": [
+            1684,
+            1191
+          ],
+          "target_size": [
+            1684,
+            1191
+          ],
+          "same_dimensions": true,
+          "compared_pixels": 2005644,
+          "changed_pixels": 0,
+          "changed_ratio": 0.0,
+          "strong_changed_ratio": 0.0,
+          "mae": 0.0,
+          "max_channel_delta": 0
+        }
+      ]
+    },
+    {
+      "format": "xlsx",
+      "source_pages": 2,
+      "target_pages": 2,
+      "page_results": [
+        {
+          "page": 1,
+          "source": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/xlsx/fixture-apache-poi.xlsx/fixture-apache-poi/page-1.png",
+          "target": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/xlsx/genoffice-edited.xlsx/genoffice-edited/page-1.png",
+          "source_size": [
+            1684,
+            1191
+          ],
+          "target_size": [
+            1684,
+            1191
+          ],
+          "same_dimensions": true,
+          "compared_pixels": 2005644,
+          "changed_pixels": 0,
+          "changed_ratio": 0.0,
+          "strong_changed_ratio": 0.0,
+          "mae": 0.0,
+          "max_channel_delta": 0
+        },
+        {
+          "page": 2,
+          "source": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/xlsx/fixture-apache-poi.xlsx/fixture-apache-poi/page-2.png",
+          "target": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/xlsx/genoffice-edited.xlsx/genoffice-edited/page-2.png",
+          "source_size": [
+            1684,
+            1191
+          ],
+          "target_size": [
+            1684,
+            1191
+          ],
+          "same_dimensions": true,
+          "compared_pixels": 2005644,
+          "changed_pixels": 809,
+          "changed_ratio": 0.000403,
+          "strong_changed_ratio": 0.000323,
+          "mae": 0.0604,
+          "max_channel_delta": 255
+        }
+      ]
+    },
+    {
+      "format": "pptx",
+      "source_pages": 2,
+      "target_pages": 2,
+      "page_results": [
+        {
+          "page": 1,
+          "source": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/pptx/fixture-apache-poi.pptx/fixture-apache-poi/page-1.png",
+          "target": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/pptx/genoffice-edited.pptx/genoffice-edited/page-1.png",
+          "source_size": [
+            1080,
+            1440
+          ],
+          "target_size": [
+            1080,
+            1440
+          ],
+          "same_dimensions": true,
+          "compared_pixels": 1555200,
+          "changed_pixels": 50858,
+          "changed_ratio": 0.032702,
+          "strong_changed_ratio": 0.030869,
+          "mae": 7.111,
+          "max_channel_delta": 255
+        },
+        {
+          "page": 2,
+          "source": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/pptx/fixture-apache-poi.pptx/fixture-apache-poi/page-2.png",
+          "target": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/pptx/genoffice-edited.pptx/genoffice-edited/page-2.png",
+          "source_size": [
+            1080,
+            1440
+          ],
+          "target_size": [
+            1080,
+            1440
+          ],
+          "same_dimensions": true,
+          "compared_pixels": 1555200,
+          "changed_pixels": 0,
+          "changed_ratio": 0.0,
+          "strong_changed_ratio": 0.0,
+          "mae": 0.0,
+          "max_channel_delta": 0
+        }
+      ]
+    },
+    {
+      "format": "pdf",
+      "source_pages": 1,
+      "target_pages": 1,
+      "page_results": [
+        {
+          "page": 1,
+          "source": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/pdf-input/page-1.png",
+          "target": "docs/agentes/fase-2-3/evidencias/p0-opcao-b/2026-12-31-genoffice-licenciadas/visual/rendered/pdf-libreo-exported/page-1.png",
+          "source_size": [
+            1684,
+            1190
+          ],
+          "target_size": [
+            1684,
+            1190
+          ],
+          "same_dimensions": true,
+          "compared_pixels": 2003960,
+          "changed_pixels": 3603,
+          "changed_ratio": 0.001798,
+          "strong_changed_ratio": 0.00153,
+          "mae": 0.233,
+          "max_channel_delta": 255
+        }
+      ]
+    }
+  ]
+}
