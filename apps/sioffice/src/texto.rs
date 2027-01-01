@@ -1,7 +1,7 @@
-//! SiTexto: texto simples que abre e grava `.docx` pelo motor do WordCraft.
+//! SiTexto: ponte inicial entre a aparência do SiOffice e os crates WordCraft.
 use std::fs::{self, OpenOptions};
 use std::io::Write;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use eframe::egui;
 use si_i18n::Comando;
@@ -28,14 +28,13 @@ fn e_docx(caminho: &str) -> bool {
 
 fn abrir(caminho: &str) -> Result<Document, String> {
     if !e_docx(caminho) {
-        return Err("Use um arquivo .docx.".into());
+        return Err("O SiTexto aceita arquivos .docx nesta etapa.".into());
     }
     let bytes = fs::read(caminho).map_err(|e| format!("Não foi possível ler: {e}"))?;
     wordcraft_docx::read(&bytes).map_err(|e| format!("Arquivo inválido: {e}"))
 }
 
-/// Grava uma cópia nova. Um documento aberto e não alterado é serializado como está;
-/// texto editado continua sendo a fatia simples já anunciada, sem prometer preservação rica.
+/// Grava uma cópia nova, preservando a estrutura quando o conteúdo não foi alterado.
 fn salvar(
     caminho: &str,
     documento: Option<&Document>,
@@ -71,32 +70,55 @@ fn inserir_texto(documento: &mut Document, posicao: &Pos, texto: &str) -> Result
 }
 
 impl Texto {
+    fn carregar(&mut self, caminho: PathBuf) {
+        let texto = caminho.to_string_lossy().into_owned();
+        match abrir(&texto) {
+            Ok(documento) => {
+                self.conteudo = documento.plain_text(StoryRef::Body);
+                self.conteudo_original = Some(self.conteudo.clone());
+                self.documento = Some(documento);
+                self.caminho = texto;
+                self.aviso = "Documento aberto pelo leitor WordCraft.".into();
+            }
+            Err(e) => self.aviso = e,
+        }
+    }
+
     pub fn mostrar(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.label("Arquivo:");
             let campo = egui::TextEdit::singleline(&mut self.caminho);
             ui.add(campo.desired_width(420.0).hint_text("C:\\pasta\\nome.docx"));
             if ui.button(Comando::ArquivoAbrir.texto()).clicked() {
-                match abrir(&self.caminho) {
-                    Ok(documento) => {
-                        self.conteudo = documento.plain_text(StoryRef::Body);
-                        self.conteudo_original = Some(self.conteudo.clone());
-                        self.documento = Some(documento);
-                        self.aviso = "Aberto como texto simples; a cópia sem alterações preserva a estrutura.".into();
-                    }
-                    Err(e) => self.aviso = e,
+                if let Some(caminho) = rfd::FileDialog::new()
+                    .add_filter("Documento Word", &["docx"])
+                    .pick_file()
+                {
+                    self.carregar(caminho);
                 }
             }
             if ui.button(Comando::ArquivoSalvarComo.texto()).clicked() {
-                self.aviso = match salvar(
-                    &self.caminho,
-                    self.documento.as_ref(),
-                    &self.conteudo,
-                    self.conteudo_original.as_deref(),
-                ) {
-                    Ok(()) => "Arquivo salvo.".into(),
-                    Err(e) => e,
-                };
+                let destino = rfd::FileDialog::new()
+                    .add_filter("Documento Word", &["docx"])
+                    .set_file_name(
+                        Path::new(&self.caminho)
+                            .file_name()
+                            .and_then(|nome| nome.to_str())
+                            .unwrap_or("Sem titulo.docx"),
+                    )
+                    .save_file();
+                if let Some(destino) = destino {
+                    self.caminho = destino.to_string_lossy().into_owned();
+                    self.aviso = match salvar(
+                        &self.caminho,
+                        self.documento.as_ref(),
+                        &self.conteudo,
+                        self.conteudo_original.as_deref(),
+                    ) {
+                        Ok(()) => "Arquivo salvo pelo escritor DOCX do WordCraft.".into(),
+                        Err(e) => e,
+                    };
+                }
             }
         });
         ui.label(&self.aviso);

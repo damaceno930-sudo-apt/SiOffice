@@ -8,6 +8,7 @@ license.workspace = true
 [dependencies]
 egui_extras = { version = "0.37", features = ["image"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
+rfd = "0.17"
 si-i18n = { path = "../../crates/servicos/si-i18n" }
 si-theme = { path = "../../crates/ui/si-theme" }
 si-ui = { path = "../../crates/ui/si-ui" }
